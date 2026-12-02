@@ -1,6 +1,13 @@
 /** ChemFlux Universal — main UI logic (plain ES module).
  *  Editor: Ketcher (bundled locally). Viewer: 3Dmol (bundled locally).
  *  All analysis happens through the local Flask API — no network calls. */
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-500.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-mono/latin-400.css";
+import "@fontsource/ibm-plex-mono/latin-500.css";
+import "@fontsource/newsreader/latin-500.css";
+import "@fontsource/newsreader/latin-600.css";
 import { api } from "./api.js";
 import { load3D, show3D, toggleSpin, playFrames } from "./viewer3d.js";
 import {

@@ -13,6 +13,9 @@
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.3.0",
+    "@fontsource/ibm-plex-sans": "^5.3.0",
+    "@fontsource/newsreader": "^5.3.0",
     "3dmol": "^3.0.0",
     "ketcher-core": "^3.21.0",
     "ketcher-react": "^3.21.0",

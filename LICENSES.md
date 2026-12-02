@@ -59,3 +59,6 @@ copies of the Software, subject to the following conditions:
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+## Fonts
+IBM Plex Sans, IBM Plex Mono, Newsreader via @fontsource: SIL Open Font License 1.1, bundled locally (offline).
