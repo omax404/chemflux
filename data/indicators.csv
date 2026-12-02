@@ -1,0 +1,5 @@
+indicator,low,high,acid_color,base_color,acid_name,base_name,source
+Methyl orange,3.1,4.4,#d9303e,#f2c12e,red,yellow,"University of Wisconsin general chemistry indicator table (chem.wisc.edu); hex shades are illustrative"
+Bromothymol blue,6.0,7.6,#e8cc2a,#2563c9,yellow,blue,"LibreTexts Reference Tables, Acid-Base Indicators; hex shades are illustrative"
+Phenol red,6.8,8.2,#e8cc2a,#d3304a,yellow,red,"University of Wisconsin general chemistry indicator table (chem.wisc.edu); hex shades are illustrative"
+Phenolphthalein,8.3,10.0,#dbe9f4,#e0489a,colourless,pink,"Range: RSC Education chart, Colours of pH indicators; colours: Imperial College indicator notes; hex shades are illustrative"

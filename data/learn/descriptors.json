@@ -1,0 +1,21 @@
+{
+  "topic": "descriptors",
+  "title": "Molecular descriptors (logP, TPSA, ...)",
+  "what_we_compute": "Deterministic RDKit descriptors: molecular weight, exact mass, Crippen logP, topological polar surface area, H-bond donors/acceptors, rotatable bonds, ring counts, formula.",
+  "how_it_works": [
+    "logP: Wildman-Crippen fragment-constant method - a parametric ESTIMATE of octanol/water partitioning, not an experiment.",
+    "TPSA: Ertl-Rohde-Selke topological method - sum of fragment surface contributions.",
+    "Exact mass: sum of monoisotopic atomic masses (deterministic).",
+    "Formula and counts are graph invariants of the drawn structure."
+  ],
+  "limits": [
+    "Crippen logP has ~0.5-1 log-unit typical error vs experiment (medium confidence).",
+    "Descriptors describe the single drawn tautomer/protonation state.",
+    "Values depend on the pinned RDKit version (regression-tested)."
+  ],
+  "sources": [
+    "Wildman & Crippen, J. Chem. Inf. Comput. Sci. 1999, 39, 868.",
+    "Ertl, Rohde & Selke, J. Med. Chem. 2000, 43, 3714.",
+    "Implementation: RDKit 2026.09.2 (BSD-3), https://www.rdkit.org"
+  ]
+}

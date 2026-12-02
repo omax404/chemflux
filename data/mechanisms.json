@@ -1,0 +1,128 @@
+[
+{"id":"hbr_markovnikov","equation":"CH₃–CH=CH₂ + HBr → CH₃–CHBr–CH₃","family":"Alcène","title":"Addition de HBr (Markovnikov)","source":"OpenStax, Organic Chemistry, sections 7.7-7.8",
+"reflex":"H va sur le carbone le plus hydrogéné ; Br sur le plus substitué.",
+"atoms":{"C1":["C",220,220],"C2":["C",320,220],"Ha":["H",165,175],"Hb":["H",165,275],"Hc":["H",320,300],"Me":["R",385,170,"CH₃"],"Hx":["H",230,90],"Br":["Br",320,70]},
+"bonds":"C1-C2:2 C1-Ha:1 C1-Hb:1 C2-Hc:1 C2-Me:1 Hx-Br:1",
+"states":[
+{"title":"Protonation : formation du carbocation","explain":"La liaison π (nucléophile) attaque le H de H–Br (électrophile). H se fixe sur CH₂.","why":"Cela donne le carbocation secondaire, stabilisé par l'effet +I et l'hyperconjugaison (stabilité 3° > 2° > 1°).","partial":{"Hx":"δ+","Br":"δ−"},"arrows":[["b:C1-C2","b:C1-Hx"],["b:Hx-Br","a:Br"]]},
+{"title":"Attaque du bromure","explain":"Un doublet de Br⁻ attaque le carbocation plan (sp²), par l'une ou l'autre face.","why":"L'orbitale p vide est très électrophile.","move":{"Hx":[220,140],"Br":[470,110]},"lobe":"C2","arrows":[["lp:Br","b:Br-C2"]]},
+{"title":"Produit : 2-bromopropane","explain":"Les deux nouvelles liaisons σ sont formées.","why":"Deux liaisons σ remplacent une π et une σ.","move":{"Br":[390,290],"Hc":[285,300]}}]},
+
+{"id":"hydration","equation":"CH₃–CH=CH₂ + H₂O —(H₃O⁺)→ CH₃–CH(OH)–CH₃","family":"Alcène","title":"Hydratation acido-catalysée","source":"OpenStax, Organic Chemistry, section 8.4",
+"reflex":"OH va sur le carbone le plus substitué ; H₃O⁺ est régénéré.",
+"atoms":{"C1":["C",220,230],"C2":["C",320,230],"Ha":["H",165,185],"Hb":["H",165,285],"Hc":["H",320,310],"Me":["R",385,185,"CH₃"],"O":["O",270,60],"Hx":["H",230,120],"H1":["H",210,50],"H2":["H",320,35],"Ob":["O",500,90],"H3":["H",545,55],"H4":["H",550,130]},
+"bonds":"C1-C2:2 C1-Ha:1 C1-Hb:1 C2-Hc:1 C2-Me:1 O-Hx:1 O-H1:1 O-H2:1 Ob-H3:1 Ob-H4:1","q":{"O":1},
+"states":[
+{"title":"Protonation de l'alcène","explain":"La liaison π prend un proton à H₃O⁺.","why":"Le carbocation secondaire est le plus stable.","arrows":[["b:C1-C2","b:C1-Hx"],["b:O-Hx","a:O"]]},
+{"title":"Attaque de l'eau","explain":"L'oxygène de l'eau attaque le carbocation.","why":"Doublet libre vers orbitale p vide.","move":{"Hx":[220,150],"O":[440,260],"H1":[480,215],"H2":[480,310]},"lobe":"C2","arrows":[["lp:O","b:O-C2"]]},
+{"title":"Déprotonation","explain":"Une seconde molécule d'eau retire un proton à l'oxonium.","why":"Transfert acide-base : le catalyseur est régénéré.","move":{"O":[390,290],"Hc":[280,310],"H1":[440,255],"H2":[390,350],"Ob":[510,190]},"arrows":[["lp:Ob","b:Ob-H1"],["b:O-H1","a:O"]]},
+{"title":"Produit : propan-2-ol + H₃O⁺","explain":"L'alcool est formé.","why":"L'acide n'est pas consommé.","move":{"H1":[490,225]}}]},
+
+{"id":"hbr_peroxide","equation":"CH₃–CH=CH₂ + HBr —(ROOR)→ CH₃–CH₂–CH₂Br","family":"Alcène","title":"HBr + ROOR (anti-Markovnikov, effet Kharasch)","source":"Mécanisme radicalaire standard ; section de référence non vérifiée",
+"reflex":"Avec un peroxyde, HBr (et HBr seul) place Br sur le carbone le plus hydrogéné.",
+"atoms":{"C1":["C",250,250],"C2":["C",350,250],"Ha":["H",205,205],"Hb":["H",205,305],"Hc":["H",350,330],"Me":["R",415,205,"CH₃"],"O1":["O",110,70],"O2":["O",185,70],"R1":["R",55,70,"R"],"R2":["R",245,70,"R"],"Hx":["H",330,70],"Br":["Br",420,70],"Hy":["H",480,290],"Br2":["Br",555,290]},
+"bonds":"C1-C2:2 C1-Ha:1 C1-Hb:1 C2-Hc:1 C2-Me:1 R1-O1:1 O1-O2:1 O2-R2:1 Hx-Br:1 Hy-Br2:1",
+"states":[
+{"title":"Amorçage : rupture homolytique","explain":"La liaison O–O se rompt (chaleur ou lumière) : deux radicaux RO•.","why":"La liaison O–O est faible. Flèches à une pointe : un seul électron.","arrows":[["b:O1-O2","a:O1",true],["b:O1-O2","a:O2",true]]},
+{"title":"RO• arrache H à HBr","explain":"RO• forme O–H et libère Br•.","why":"La liaison O–H formée est plus forte que H–Br.","move":{"O1":[200,100],"R1":[140,100],"O2":[70,40],"R2":[125,40]},"arrows":[["r:O1","b:O1-Hx",true],["b:Hx-Br","b:O1-Hx",true],["b:Hx-Br","a:Br",true]]},
+{"title":"Br• s'additionne à l'alcène","explain":"Br• se fixe sur CH₂ ; le radical apparaît sur le carbone central.","why":"Le radical secondaire est plus stable que le primaire.","move":{"Hx":[260,100],"Br":[200,150]},"arrows":[["r:Br","b:Br-C1",true],["b:C1-C2","b:Br-C1",true],["b:C1-C2","a:C2",true]]},
+{"title":"Propagation : le radical prend H à HBr","explain":"Le carbone radicalaire prend H et régénère Br•.","why":"La chaîne se poursuit.","move":{"Br":[180,200],"Ha":[250,170],"Hy":[440,300],"Br2":[530,300]},"arrows":[["r:C2","b:C2-Hy",true],["b:Hy-Br2","b:C2-Hy",true],["b:Hy-Br2","a:Br2",true]]},
+{"title":"Produit : 1-bromopropane + Br•","explain":"Br est en bout de chaîne.","why":"Le Br• régénéré recommence le cycle.","move":{"Hy":[420,300],"Br2":[540,300]}}]},
+
+{"id":"br2_anti","equation":"CH₃–CH=CH–CH₃ + Br₂ → CH₃–CHBr–CHBr–CH₃","family":"Alcène","title":"Br₂ : addition anti (ion bromonium)","source":"OpenStax, Organic Chemistry, section 8.2",
+"reflex":"Bromonium sur une face, Br⁻ attaque par la face opposée : addition anti.",
+"atoms":{"C1":["C",240,220],"C2":["C",360,220],"M1":["R",180,270,"CH₃"],"H1":["H",180,175],"M2":["R",420,175,"CH₃"],"H2":["H",420,270],"Ba":["Br",300,100],"Bb":["Br",300,35]},
+"bonds":"C1-C2:2 C1-M1:1 C1-H1:1 C2-M2:1 C2-H2:1 Ba-Bb:1",
+"states":[
+{"title":"Formation du bromonium","explain":"La liaison π attaque un Br ; un doublet de ce Br referme le cycle ; l'autre Br part en Br⁻.","why":"Le nuage π polarise Br–Br. Le pont évite un carbocation ouvert.","partial":{"Ba":"δ+","Bb":"δ−"},"arrows":[["b:C1-C2","b:C1-Ba"],["lp:Ba","b:Ba-C2"],["b:Ba-Bb","a:Bb"]]},
+{"title":"Ouverture anti","explain":"Br⁻ attaque un carbone par la face opposée au pont.","why":"La face du pont est encombrée : attaque dorsale de type SN2.","move":{"Ba":[300,130],"Bb":[360,345],"H2":[445,255]},"stereo":["C1-Ba:w","C2-Ba:w"],"arrows":[["lp:Bb","b:Bb-C2"],["b:Ba-C2","a:Ba"]]},
+{"title":"Produit : 2,3-dibromobutane (anti)","explain":"Les deux Br sont sur des faces opposées.","why":"Avec le (E)-but-2-ène, on obtient la forme méso.","move":{"Ba":[240,115],"Bb":[360,335]},"stereo":["C1-Ba:w","C2-Bb:h"]}]},
+
+{"id":"kmno4_syn","equation":"CH₃–CH=CH–CH₃ —(KMnO₄ dilué, froid)→ CH₃–CH(OH)–CH(OH)–CH₃","family":"Alcène","title":"KMnO₄ dilué à froid : cis-diol","source":"OpenStax, Organic Chemistry, section 8.7","reflex":"KMnO₄ dilué, froid : deux OH du même côté (syn).",
+"atoms":{"C1":["C",240,260],"C2":["C",360,260],"M1":["R",170,300,"CH₃"],"H1":["H",180,220],"M2":["R",430,300,"CH₃"],"H2":["H",420,220],"Mn":["Mn",300,85],"Oa":["O",240,140],"Ob":["O",360,140],"Oc":["O",245,40],"Od":["O",365,40],"W1":["H",120,150],"W2":["H",480,150]},
+"bonds":"C1-C2:2 C1-M1:1 C1-H1:1 C2-M2:1 C2-H2:1 Mn-Oa:2 Mn-Ob:2 Mn-Oc:2 Mn-Od:1","q":{"Od":-1,"W1":1,"W2":1},
+"states":[
+{"title":"Cycloaddition concertée","explain":"MnO₄⁻ s'approche par une seule face : les deux liaisons C–O se forment ensemble.","why":"Processus concerté, donc stéréochimie syn. Mn passe de +VII à +V.","hide":["W1","W2"],"arrows":[["b:C1-C2","b:C2-Ob"],["b:Mn-Ob","a:Mn"],["b:Mn-Oa","b:Oa-C1"]]},
+{"title":"Hydrolyse de l'ester cyclique (schéma global)","explain":"L'eau coupe les liaisons Mn–O ; les liaisons C–O restent.","why":"Les O gardent leur place sur la même face. Étape résumée, sans flèches.","hide":["W1","W2"],"set":{"bonds":"C1-C2:1 C1-M1:1 C1-H1:1 C2-M2:1 C2-H2:1 C1-Oa:1w C2-Ob:1w Oa-W1:1 Ob-W2:1 Mn-Oc:2 Mn-Od:1","q":{"Od":-1,"Mn":3}}},
+{"title":"Produit : cis-diol vicinal","explain":"Deux OH en syn. Le manganèse finit en MnO₂.","why":"La couleur violette disparaît et un solide brun apparaît.","hide":["Mn","Oc","Od"],"move":{"Oa":[240,160],"Ob":[360,160],"W1":[190,120],"W2":[410,120]}}]},
+
+{"id":"ozonolysis","equation":"(CH₃)₂C=CH–CH₃ —(1. O₃ ; 2. Zn, H₂O)→ (CH₃)₂C=O + CH₃–CHO","family":"Alcène","title":"Ozonolyse puis Zn / H₂O","source":"OpenStax, Organic Chemistry, section 8.8","reflex":"Coupez la double liaison et mettez un O sur chaque carbone.",
+"atoms":{"Ca":["C",220,260],"Cb":["C",380,260],"Ma":["R",150,230,"CH₃"],"Mc":["R",170,320,"CH₃"],"Mb":["R",450,230,"CH₃"],"Hb":["H",430,320],"Oa":["O",225,130],"Ob":["O",300,70],"Oc":["O",375,130],"Zn":["Zn",300,40]},
+"bonds":"Ca-Cb:2 Ca-Ma:1 Ca-Mc:1 Cb-Mb:1 Cb-Hb:1 Oa-Ob:2 Ob-Oc:1","q":{"Ob":1,"Oc":-1},
+"states":[
+{"title":"Cycloaddition 1,3 : molozonide","explain":"L'ozone s'additionne sur la double liaison.","why":"O₃ est un dipôle-1,3.","hide":["Zn"],"arrows":[["lp:Oc","b:Oc-Cb"],["b:Ca-Cb","b:Ca-Oa"],["b:Oa-Ob","a:Ob"]]},
+{"title":"Cycloréversion","explain":"Le molozonide se scinde en un carbonyle et un oxyde de carbonyle.","why":"Les liaisons O–O sont fragiles.","hide":["Zn"],"move":{"Oa":[220,175],"Ob":[300,130],"Oc":[380,175]},"arrows":[["b:Ca-Cb","b:Cb-Oc"],["b:Ob-Oc","a:Ob"],["lp:Oa","b:Oa-Ca"]]},
+{"title":"Recombinaison : ozonide","explain":"Les deux fragments se réassemblent.","why":"Seconde cycloaddition 1,3.","hide":["Zn"],"move":{"Ca":[200,260],"Cb":[400,260],"Oa":[190,150],"Ob":[270,110],"Oc":[400,160]},"arrows":[["lp:Ob","b:Ob-Cb"],["b:Cb-Oc","b:Oc-Ca"],["b:Ca-Oa","a:Oa"]]},
+{"title":"Réduction par Zn / H₂O (schéma global)","explain":"Le zinc retire un oxygène et évite l'oxydation de l'aldéhyde.","why":"Étape résumée, sans flèches.","hide":["Zn"],"move":{"Ca":[230,270],"Cb":[370,270],"Oa":[240,160],"Ob":[320,160],"Oc":[300,320]},"set":{"bonds":"Ca-Ma:1 Ca-Mc:1 Cb-Mb:1 Cb-Hb:1 Ca-Oc:2 Cb-Oa:2 Zn-Ob:2"}},
+{"title":"Produits : propanone + éthanal + ZnO","explain":"Chaque carbone de l'ancienne C=C porte un C=O.","why":"Carbone disubstitué : cétone. Carbone portant H : aldéhyde.","move":{"Ca":[190,250],"Oc":[190,150],"Cb":[420,250],"Oa":[420,150],"Mb":[490,290],"Hb":[370,320],"Ob":[345,60],"Zn":[265,60]}}]},
+
+{"id":"e2","equation":"CH₃–CHBr–CH₂–CH₃ + KOH —(alcool, Δ)→ CH₃–CH=CH–CH₃ + KBr + H₂O","family":"Halogénoalcane","title":"Élimination E2 (KOH alcoolique, Δ)","source":"OpenStax, Organic Chemistry, sections 11.7-11.8","reflex":"Zaitsev : l'alcène le plus substitué domine ; H et Br anti-périplanaires.",
+"atoms":{"Ca":["C",320,220],"Cb":["C",220,220],"Br":["Br",385,310],"Ha":["H",320,305],"Ma":["R",400,170,"CH₃"],"Hb":["H",220,135],"Hd":["H",190,300],"Mb":["R",140,190,"CH₃"],"O":["O",220,50],"Ho":["H",290,45]},
+"bonds":"Ca-Cb:1 Ca-Br:1 Ca-Ha:1 Ca-Ma:1 Cb-Hb:1 Cb-Hd:1 Cb-Mb:1 O-Ho:1","q":{"O":-1},
+"states":[
+{"title":"Étape unique, concertée","explain":"HO⁻ arrache H en β ; les électrons C–H forment la π ; Br⁻ part.","why":"Base forte et chaleur. L'alcène le plus substitué est le plus stable.","arrows":[["lp:O","b:O-Hb"],["b:Cb-Hb","b:Ca-Cb"],["b:Ca-Br","a:Br"]]},
+{"title":"Produit majoritaire : but-2-ène","explain":"But-2-ène, eau et Br⁻.","why":"But-2-ène (disubstitué) l'emporte sur le but-1-ène.","move":{"Hb":[220,105],"Br":[470,320]}}]},
+
+{"id":"e1","equation":"(CH₃)₂C(OH)–CH₂–CH₃ —(H₂SO₄, Δ)→ (CH₃)₂C=CH–CH₃ + H₂O","family":"Alcool","title":"Déshydratation E1 (H₂SO₄, Δ)","source":"OpenStax, Organic Chemistry, sections 11.10 et 17.6","reflex":"Protoner OH, perdre H₂O, retirer le H qui donne l'alcène le plus substitué.",
+"atoms":{"Ca":["C",320,230],"Cb":["C",220,230],"M1":["R",400,190,"CH₃"],"M2":["R",340,320,"CH₃"],"Hb":["H",220,145],"Hd":["H",195,310],"Mb":["R",140,200,"CH₃"],"Oh":["O",410,280],"H1":["H",475,305],"Ow":["O",510,110],"Ha":["H",470,190],"H2":["H",500,50],"H3":["H",570,110]},
+"bonds":"Ca-Cb:1 Ca-M1:1 Ca-M2:1 Ca-Oh:1 Cb-Hb:1 Cb-Hd:1 Cb-Mb:1 Oh-H1:1 Ow-Ha:1 Ow-H2:1 Ow-H3:1","q":{"Ow":1},
+"states":[
+{"title":"Protonation de l'alcool","explain":"Le doublet de OH prend un proton.","why":"H₂O est un bien meilleur groupe partant que HO⁻.","arrows":[["lp:Oh","b:Oh-Ha"],["b:Ow-Ha","a:Ow"]]},
+{"title":"Départ de l'eau (étape lente)","explain":"La liaison C–O se rompt.","why":"Le carbocation tertiaire est stabilisé (effet +I).","move":{"Ha":[420,345]},"arrows":[["b:Ca-Oh","a:Oh"]]},
+{"title":"Déprotonation en β","explain":"L'eau retire un H voisin ; la liaison π se forme.","why":"Zaitsev : l'alcène trisubstitué est favorisé.","move":{"Oh":[480,300],"H1":[545,320],"Ha":[470,345],"Ow":[220,50],"H2":[160,30],"H3":[285,30]},"lobe":"Ca","arrows":[["lp:Ow","b:Ow-Hb"],["b:Cb-Hb","b:Ca-Cb"]]},
+{"title":"Produit : 2-méthylbut-2-ène","explain":"Alcène et acide régénéré.","why":"Chauffer et retirer l'alcène déplace l'équilibre.","move":{"Hb":[220,105]}}]},
+
+{"id":"alkyne_alkylation","equation":"CH₃–C≡CH —(1. NaNH₂ ; 2. CH₃Br)→ CH₃–C≡C–CH₃","family":"Alcyne","title":"NaNH₂ puis R–X : allongement de chaîne","source":"OpenStax, Organic Chemistry, sections 9.7-9.8","reflex":"Alcyne vrai + NaNH₂ puis halogénure primaire. Un tertiaire donne une élimination.",
+"atoms":{"Me":["R",90,220,"CH₃"],"C1":["C",160,220],"C2":["C",250,220],"Ht":["H",320,220],"N":["N",430,220],"N1":["H",470,170],"N2":["H",470,270],"Ce":["C",390,90],"E1":["H",350,45],"E2":["H",430,45],"E3":["H",390,145],"Br":["Br",500,90]},
+"bonds":"Me-C1:1 C1-C2:3 C2-Ht:1 N-N1:1 N-N2:1 Ce-E1:1 Ce-E2:1 Ce-E3:1 Ce-Br:1","q":{"N":-1},
+"states":[
+{"title":"Déprotonation (acide-base)","explain":"NH₂⁻ arrache le H de l'alcyne vrai.","why":"pKa d'environ 25 pour l'alcyne contre environ 35 pour NH₃ : équilibre très favorable.","arrows":[["lp:N","b:N-Ht"],["b:C2-Ht","a:C2"]]},
+{"title":"SN2 sur le bromométhane","explain":"L'ion alcynure attaque le carbone et chasse Br⁻.","why":"Carbone sp nucléophile, électrophile peu encombré. Na⁺ est spectateur.","move":{"Ht":[390,250],"Ce":[360,160],"E1":[330,115],"E2":[395,110],"E3":[360,210],"Br":[460,150]},"arrows":[["lp:C2","b:C2-Ce"],["b:Ce-Br","a:Br"]]},
+{"title":"Produit : but-2-yne","explain":"Une liaison C–C est créée.","why":"La chaîne carbonée est allongée.","move":{"Ce":[330,220],"E1":[330,170],"E2":[385,220],"E3":[330,270],"Br":[510,150],"Ht":[430,290],"N":[480,290],"N1":[535,260],"N2":[535,325]}}]},
+
+{"id":"alkynide_aldehyde","equation":"CH₃–C≡C⁻ + CH₃–CHO —(puis H₃O⁺)→ CH₃–C≡C–CH(OH)–CH₃","family":"Alcyne","title":"Alcynure + aldéhyde, puis H₃O⁺","source":"Addition nucléophile standard ; section de référence non vérifiée","reflex":"Alcynure + aldéhyde donne un alcool propargylique secondaire après hydrolyse.",
+"atoms":{"Me":["R",70,230,"CH₃"],"C1":["C",140,230],"C2":["C",230,230],"Cc":["C",360,230],"Oc":["O",360,130],"Mc":["R",440,260,"CH₃"],"Hc":["H",360,310],"Ow":["O",520,90],"Hw":["H",450,100],"W1":["H",535,35],"W2":["H",575,130]},
+"bonds":"Me-C1:1 C1-C2:3 Cc-Oc:2 Cc-Mc:1 Cc-Hc:1 Ow-Hw:1 Ow-W1:1 Ow-W2:1","q":{"C2":-1,"Ow":1},
+"states":[
+{"title":"Addition nucléophile","explain":"L'alcynure attaque le carbone du C=O ; la π bascule sur O.","why":"C=O polarisé : carbone δ+.","partial":{"Cc":"δ+","Oc":"δ−"},"hide":["Ow","Hw","W1","W2"],"arrows":[["lp:C2","b:C2-Cc"],["b:Cc-Oc","a:Oc"]]},
+{"title":"Hydrolyse acide (second temps)","explain":"L'alcoolate prend un proton à H₃O⁺.","why":"L'eau acide est ajoutée seulement après, sinon l'alcynure serait détruit.","move":{"C2":[270,230],"C1":[190,230],"Me":[120,230]},"arrows":[["lp:Oc","b:Oc-Hw"],["b:Ow-Hw","a:Ow"]]},
+{"title":"Produit : pent-3-yn-2-ol","explain":"Alcool secondaire avec triple liaison.","why":"Nouvelle liaison C–C.","move":{"Hw":[420,105]}}]},
+
+{"id":"socl2","equation":"CH₃–CH₂OH + SOCl₂ —(pyridine)→ CH₃–CH₂Cl + SO₂ + HCl (sel de pyridinium)","family":"Alcool","title":"SOCl₂ + pyridine : R–Cl","source":"OpenStax, Organic Chemistry, section 10.5","reflex":"SOCl₂ donne R–Cl ; SO₂ s'échappe. Avec pyridine : inversion (SN2).",
+"atoms":{"C":["C",180,240],"Me":["R",110,270,"CH₃"],"Ha":["H",180,320],"Hb":["H",130,195],"O":["O",270,200],"H":["H",270,285],"S":["S",380,180],"Od":["O",380,85],"Cl1":["Cl",470,150],"Cl2":["Cl",430,260],"Py":["Py",300,355,"Py"]},
+"bonds":"C-Me:1 C-Ha:1 C-Hb:1 C-O:1 O-H:1 S-Od:2 S-Cl1:1 S-Cl2:1",
+"states":[
+{"title":"Attaque de l'oxygène sur le soufre","explain":"L'alcool attaque S ; la π S=O bascule sur O.","why":"S est très électrophile.","partial":{"S":"δ+"},"arrows":[["lp:O","b:O-S"],["b:S-Od","a:Od"]]},
+{"title":"Départ d'un chlorure","explain":"S=O se reforme et Cl⁻ part.","why":"On obtient un chlorosulfite protoné.","arrows":[["lp:Od","b:S-Od"],["b:S-Cl1","a:Cl1"]]},
+{"title":"Déprotonation par la pyridine","explain":"La pyridine retire le proton.","why":"Elle neutralise l'acide formé.","move":{"Cl1":[540,130]},"arrows":[["lp:Py","b:Py-H"],["b:O-H","a:O"]]},
+{"title":"SN2 par Cl⁻","explain":"Cl⁻ attaque le carbone à l'opposé ; SO₂ et Cl⁻ partent.","why":"Le dégagement de SO₂ rend la réaction irréversible.","move":{"Cl1":[75,175],"H":[270,330]},"arrows":[["lp:Cl1","b:Cl1-C"],["b:C-O","b:O-S"],["b:S-Cl2","a:Cl2"]]},
+{"title":"Produit : chloroéthane + SO₂","explain":"C–Cl est formée.","why":"Inversion au carbone attaqué.","move":{"O":[320,160],"S":[400,160],"Od":[480,160],"Cl2":[500,260]}}]},
+
+{"id":"pcl5","equation":"CH₃–CH₂OH + PCl₅ → CH₃–CH₂Cl + POCl₃ + HCl","family":"Alcool","title":"PCl₅ : R–Cl + POCl₃ + HCl","source":"Mécanisme simplifié de manuel ; section de référence non vérifiée","reflex":"R–OH + PCl₅ donne R–Cl + POCl₃ + HCl (fumées blanches).",
+"atoms":{"C":["C",160,250],"Me":["R",90,285,"CH₃"],"Ha":["H",160,330],"Hb":["H",110,205],"O":["O",250,210],"H":["H",250,300],"P":["P",390,180],"X1":["Cl",470,150],"X2":["Cl",450,260],"X3":["Cl",390,85],"X4":["Cl",320,100],"X5":["Cl",470,80]},
+"bonds":"C-Me:1 C-Ha:1 C-Hb:1 C-O:1 O-H:1 P-X1:1 P-X2:1 P-X3:1 P-X4:1 P-X5:1",
+"states":[
+{"title":"Attaque sur le phosphore","explain":"O attaque P et un Cl⁻ part.","why":"P est électrophile.","arrows":[["lp:O","b:O-P"],["b:P-X1","a:X1"]]},
+{"title":"Formation de HCl","explain":"Cl⁻ retire le proton.","why":"Réaction acide-base.","move":{"X1":[310,340]},"arrows":[["lp:X1","b:X1-H"],["b:O-H","a:O"]]},
+{"title":"Départ d'un second chlorure","explain":"Le phosphore libère Cl⁻.","why":"Cela prépare la formation de P=O.","arrows":[["b:P-X2","a:X2"]]},
+{"title":"Substitution","explain":"Cl⁻ attaque le carbone ; la liaison P=O se forme.","why":"P=O est une liaison très forte.","move":{"X2":[60,190]},"arrows":[["lp:X2","b:X2-C"],["b:C-O","b:O-P"]]},
+{"title":"Produits : R–Cl, POCl₃, HCl","explain":"Les trois produits sont formés.","why":"La formation de P=O est le moteur.","move":{"O":[300,180]}}]},
+
+{"id":"pcc","equation":"CH₃–CH₂OH —(PCC, anhydre)→ CH₃–CHO","family":"Alcool","title":"PCC : alcool primaire vers aldéhyde","source":"OpenStax, Organic Chemistry, section 17.7","reflex":"PCC en milieu anhydre : on s'arrête à l'aldéhyde.",
+"atoms":{"C":["C",180,240],"Me":["R",105,260,"CH₃"],"Ha":["H",180,325],"Hc":["H",180,150],"O":["O",270,220],"H":["H",270,305],"Cr":["Cr",390,200],"Od":["O",390,95],"Oe":["O",475,210],"Om":["O",420,300],"Cl":["Cl",470,120],"Py":["Py",80,100,"Py"]},
+"bonds":"C-Me:1 C-Ha:1 C-Hc:1 C-O:1 O-H:1 Cr-Od:2 Cr-Oe:2 Cr-Om:1 Cr-Cl:1","q":{"Om":-1},
+"states":[
+{"title":"Addition sur le chrome","explain":"O attaque Cr(VI) ; une π Cr=O bascule sur O.","why":"Cr(VI) est électrophile.","arrows":[["lp:O","b:O-Cr"],["b:Cr-Od","a:Od"]]},
+{"title":"Transfert de proton","explain":"L'oxygène négatif récupère le proton.","why":"On obtient un ester chromique neutre en O.","arrows":[["lp:Od","b:Od-H"],["b:O-H","a:O"]]},
+{"title":"Élimination qui oxyde","explain":"La base retire H du carbone ; C=O se forme et Cr reçoit le doublet.","why":"Cr(VI) devient Cr(IV) : le carbone est oxydé.","move":{"H":[400,40],"Py":[110,110]},"arrows":[["lp:Py","b:Py-Hc"],["b:C-Hc","b:C-O"],["b:O-Cr","a:Cr"]]},
+{"title":"Produit : éthanal","explain":"Sans eau, pas d'hydrate : l'oxydation s'arrête là.","why":"L'aldéhyde anhydre ne s'oxyde pas davantage.","move":{"Hc":[130,140],"Cr":[450,200],"Od":[450,95],"Oe":[535,210],"Om":[480,300],"Cl":[530,120],"H":[460,40]}}]},
+
+{"id":"kmno4_acid","equation":"CH₃–CH₂OH —(KMnO₄ en excès)→ CH₃–COOH","family":"Alcool","title":"KMnO₄ : alcool primaire vers acide","source":"OpenStax, Organic Chemistry, section 17.7","reflex":"KMnO₄ en excès : alcool primaire, aldéhyde, puis acide carboxylique.",
+"atoms":{"C":["C",300,220],"Me":["R",210,250,"CH₃"],"Ha":["H",300,310],"Hb":["H",300,130],"O":["O",400,200],"H":["H",470,180],"Ow":["O",160,90],"W1":["H",110,60],"W2":["H",215,60]},
+"bonds":"C-Me:1 C-Ha:1 C-Hb:1 C-O:1 O-H:1 Ow-W1:1 Ow-W2:1",
+"states":[
+{"title":"Oxydation en aldéhyde (schéma global)","explain":"Deux H sont retirés : l'un de O, l'un de C.","why":"Bilan seulement ; les étapes du manganèse ne sont pas représentées.","hide":["Ow","W1","W2"],"set":{"bonds":"C-Me:1 C-Ha:1 C-O:2 Hb-H:1 Ow-W1:1 Ow-W2:1"}},
+{"title":"Hydratation de l'aldéhyde (schéma global)","explain":"L'eau s'additionne sur C=O : hydrate.","why":"En milieu aqueux, l'hydrate peut être oxydé à son tour.","hide":["Hb","H"],"set":{"bonds":"C-Me:1 C-Ha:1 C-O:1 O-W2:1 C-Ow:1 Ow-W1:1 Hb-H:1"},"move":{"W2":[470,180]}},
+{"title":"Oxydation en acide (schéma global)","explain":"L'hydrate perd à son tour deux H.","why":"En milieu basique on obtient le carboxylate : acidifier ensuite.","hide":["Hb","H"],"move":{"Ow":[300,125],"W1":[240,95],"W2":[470,180]},"set":{"bonds":"C-Me:1 C-O:1 O-W2:1 C-Ow:2 Ha-W1:1 Hb-H:1"}},
+{"title":"Produit : acide éthanoïque","explain":"Fonction COOH.","why":"Mn(VII) violet est réduit.","hide":["Hb","H","Ha","W1"]}]}
+]

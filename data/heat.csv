@@ -1,0 +1,4 @@
+key,value,units,confidence,source
+neutralisation_strong,-57.5,kJ per mol water,medium,"LibreTexts, Enthalpy Change of Neutralization: strong acid + strong alkali between -57 and -58 kJ/mol; midpoint used"
+heat_capacity_water,4.184,J/(g K),high,"LibreTexts, Meredith College General Chemistry II lab manual 5.01"
+solution_density,1.00,g/mL,medium,"Davidson College calorimetry exercise: solution density taken as 1.00 g/mL (modelling assumption)"

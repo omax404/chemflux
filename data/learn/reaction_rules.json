@@ -1,0 +1,21 @@
+{
+  "topic": "reaction_rules",
+  "title": "How reaction prediction works here",
+  "what_we_compute": "Rule-based single-step transformation prediction. Each rule is a SMIRKS template in data/reactions.csv; the engine applies every rule to your molecule and reports which rule fired.",
+  "how_it_works": [
+    "A rule matches a reaction SMARTS pattern on the reactant and rewrites bonds/atoms into the product template.",
+    "Every result carries rule_id, family, conditions, source and confidence from its CSV row.",
+    "If no rule matches you get 'no prediction' - never a guess.",
+    "Adding a rule requires no code change: append one CSV row with a source."
+  ],
+  "limits": [
+    "Regiochemistry and stereochemistry are not modelled (all match positions fire).",
+    "Scope is limited to the ~16 curated families (oxidation, esterification, EAS, ...).",
+    "Multi-component reactions (Grignard etc.) are not supported yet."
+  ],
+  "sources": [
+    "Rules: data/reactions.csv (each row cites its textbook).",
+    "Accuracy: GET /api/predict/report reports per-family coverage and precision on the held-out test set.",
+    "Method: Daylight SMIRKS / RDKit ChemicalReactions documentation (open)."
+  ]
+}

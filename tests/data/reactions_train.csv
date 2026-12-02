@@ -1,0 +1,9 @@
+name,smiles,family,note,source
+ethanol,CCO,oxidation,"authoring example for primary alcohol oxidation","data/reactions.csv rule example (Clayden 2e)"
+2-propanol,CC(O)C,oxidation,"authoring example for secondary alcohol oxidation","data/reactions.csv rule example (Clayden 2e)"
+acetaldehyde,CC=O,oxidation,"authoring example for aldehyde oxidation and reduction","data/reactions.csv rule example (Clayden 2e)"
+acetic-acid,CC(=O)O,esterification,"authoring example for esterification/amidation/acyl chloride/salt","data/reactions.csv rule example (Clayden 2e)"
+methyl-acetate,COC(C)=O,saponification,"authoring example for methyl ester saponification","data/reactions.csv rule example (Clayden 2e)"
+benzene,c1ccccc1,nitration_aromatic,"authoring example for aromatic nitration/halogenation","data/reactions.csv rule example (Clayden 2e)"
+ethene,C=C,halogenation_alkene,"authoring example for alkene bromination and hydrogenation","data/reactions.csv rule example (Clayden 2e)"
+acetone,CC(C)=O,reduction,"authoring example for ketone reduction","data/reactions.csv rule example (Clayden 2e)"

@@ -1,0 +1,4 @@
+species,name,pka,confidence,source
+CH3COOH(aq),acetic acid,4.74,high,"Table of Acids with Ka and pKa Values, CLAS, George Washington University (library.gwu.edu), 25 C"
+C6H5COOH(aq),benzoic acid,4.19,high,"Ka values for some common acids, UT Austin gchem (Ka 6.4e-5 at 25 C -> pKa 4.19)"
+H3PO4(aq),phosphoric acid (1st),2.12,high,"Table of Acids with Ka and pKa Values, CLAS, George Washington University (Ka 7.52e-3 at 25 C -> pKa 2.12)"

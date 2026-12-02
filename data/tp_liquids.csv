@@ -1,0 +1,9 @@
+id,name,cid,bp_c,mp_c,density,density_temp_c,n_d,n_temp_c,source
+water,Eau,962,99.974,0,0.995,25,1.333,,PubChem CID 962 experimental properties (retrieved 2026-11-29)
+ethanol,Éthanol,702,78.24,-114.14,0.7893,20,1.3611,20,PubChem CID 702 experimental properties (retrieved 2026-11-29)
+acetic_acid,Acide éthanoïque,176,117.9,16.635,1.0446,25,1.372,,PubChem CID 176 experimental properties (retrieved 2026-11-29)
+ethyl_acetate,Acétate d'éthyle,8857,77.1,-83.8,0.9003,20,1.3723,20,PubChem CID 8857 experimental properties (retrieved 2026-11-29)
+ether,Éther diéthylique,3283,34.6,-116.3,0.7134,20,1.3526,20,PubChem CID 3283 experimental properties (retrieved 2026-11-29)
+dcm,Dichlorométhane,6344,39.75,-95,1.3255,20,1.4244,20,PubChem CID 6344 experimental properties (retrieved 2026-11-29)
+cyclohexane,Cyclohexane,8078,80.73,6.47,0.7781,20,1.42662,20,PubChem CID 8078 experimental properties (retrieved 2026-11-29)
+benzoic_acid,Acide benzoïque,243,249.2,122.4,1.2659,15,,,PubChem CID 243 experimental properties (retrieved 2026-11-29)

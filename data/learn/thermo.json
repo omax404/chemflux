@@ -1,0 +1,20 @@
+{
+  "topic": "thermo",
+  "title": "Reaction thermodynamics (dH, dG, K)",
+  "what_we_compute": "Standard reaction enthalpy and Gibbs energy at 298.15 K via Hess's law from tabulated formation values, then K = exp(-dG/(R T)).",
+  "how_it_works": [
+    "dH = sum(nu * dHf, products) - sum(nu * dHf, reactants); same for dG.",
+    "Every formation value in data/thermo.csv cites its source row; values without a transcription are left BLANK.",
+    "If any species lacks a dGf transcription, K is returned as 'no prediction' - never extrapolated.",
+    "Elements in their standard states have dHf = dGf = 0 by convention."
+  ],
+  "limits": [
+    "Standard-state values: no temperature correction (no Kirchhoff / Cp integration).",
+    "dH/dG precision is limited by table rounding (~0.1-1 kJ/mol).",
+    "K assumes ideal gases/solutions at 298.15 K."
+  ],
+  "sources": [
+    "data/thermo.csv: Wikipedia Standard enthalpy of formation / Standard Gibbs free energy of formation tables (NIST/CODATA-sourced) and per-compound data pages.",
+    "Method: any physical-chemistry text (e.g. Atkins, Physical Chemistry) - Hess's law chapter."
+  ]
+}

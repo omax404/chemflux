@@ -1,0 +1,20 @@
+{
+  "topic": "conformers",
+  "title": "3D structures and conformers",
+  "what_we_compute": "ETKDGv3 distance-geometry embedding followed by MMFF94 (or UFF fallback) minimisation, and relaxed torsion scans with a constrained MMFF94 minimisation at each dihedral angle.",
+  "how_it_works": [
+    "ETKDG: distance geometry with experimental torsion and ring-closure knowledge; a fixed seed (42) makes results reproducible.",
+    "MMFF94 minimisation relaxes bond lengths/angles/torsions to a local energy minimum.",
+    "Torsion scan: the chosen dihedral is constrained while everything else minimises (a 'relaxed scan')."
+  ],
+  "limits": [
+    "A minimised conformer is a LOCAL minimum - other conformers may be lower.",
+    "MMFF94 is parameterised for organic CHONX molecules; others fall back to UFF (low confidence).",
+    "The scan does not explore stereochemistry or ring puckering."
+  ],
+  "sources": [
+    "Riniker & Landrum, J. Chem. Inf. Model. 2015, 55, 2562 (ETKDG).",
+    "Halgren, J. Comput. Chem. 1996, 17, 490 (MMFF94).",
+    "Butane anti/gauche reference: textbook conformational analysis (~0.9 kcal/mol gauche penalty)."
+  ]
+}

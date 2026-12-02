@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+node_modules/
+frontend/dist/
+data/notebooks/*.json
+!data/notebooks/.gitkeep
+.coverage
+htmlcov/
+.DS_Store
+
+# local backups and build output
+frontend_backup_ui*/
+engine_backup_prefix/
+build/
+*.egg-info/

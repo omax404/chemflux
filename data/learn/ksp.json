@@ -1,0 +1,19 @@
+{
+  "topic": "ksp",
+  "title": "Solubility product (Ksp) and precipitation",
+  "what_we_compute": "Molar solubility from Ksp for salts of the form AaBb, with or without a common ion; precipitation events when the ion product Q exceeds Ksp during mixing.",
+  "how_it_works": [
+    "For A + B -> AB(s): Ksp = [A][B]; the engine removes ions by bisection until Q = Ksp.",
+    "Stoichiometry (1:1, 1:2, 2:1, 1:3, 3:2) is read from data/solubility.csv.",
+    "Common-ion approximation: s = Ksp/[X-]^b, valid when the added ion dominates."
+  ],
+  "limits": [
+    "Ignores complexation, hydrolysis of the anion and ionic-strength effects.",
+    "Only the salts present in data/solubility.csv can precipitate.",
+    "Kinetics of precipitation (supersaturation) is not modelled - thermodynamic snapshot only."
+  ],
+  "sources": [
+    "Ksp values: data/solubility.csv - Table of Solubility Product Constants (Ksp at 25 C), University of Massachusetts (owl.oit.umass.edu).",
+    "Method: LibreTexts, 'Solubility Equilibria' (open textbook)."
+  ]
+}

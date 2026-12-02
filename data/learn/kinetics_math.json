@@ -1,0 +1,20 @@
+{
+  "topic": "kinetics_math",
+  "title": "Rate laws and the Arrhenius equation",
+  "what_we_compute": "Rate constants from the Arrhenius equation, integrated rate laws (orders 0/1/2) with half-lives, activation energy from two (k, T) pairs, and order/k fitted to YOUR time-series data by linear regression.",
+  "how_it_works": [
+    "k = A exp(-Ea/(R T)) - you supply A, Ea and T; the result is a mathematical identity.",
+    "Integrated laws: [A]=[A]0-kt (0), ln[A]=ln[A]0-kt (1), 1/[A]=1/[A]0+kt (2).",
+    "Fitting: regresses [A], ln[A] and 1/[A] against t; the order with the best R^2 wins. All three R^2 values are reported so you can judge the evidence.",
+    "This plugin has NO built-in rate data - never an invented rate constant."
+  ],
+  "limits": [
+    "Fitting assumes a single clean reaction and constant temperature.",
+    "Order limited to 0/1/2; no parallel/consecutive reactions.",
+    "R^2 near 1 does not prove the mechanism - only that the data fit that rate form."
+  ],
+  "sources": [
+    "Method: any physical-chemistry text (e.g. Atkins, Physical Chemistry, kinetics chapters).",
+    "Arrhenius equation: Svante Arrhenius (1889); standard textbook treatment."
+  ]
+}

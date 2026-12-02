@@ -1,0 +1,21 @@
+{
+  "topic": "ph",
+  "title": "pH and acid-base equilibria",
+  "what_we_compute": "Exact [H+] from mass + charge balance including water autoionisation (Kw = 1.0e-14 at 25 C), solved by bisection. Henderson-Hasselbalch for buffers.",
+  "how_it_works": [
+    "Strong acid: [H+] = C (the acid dissociates completely).",
+    "Weak acid: Ka = 10^-pKa; charge balance h = A- + Kw/h with A- = C*Ka/(h+Ka); solved numerically to 1e-12 precision.",
+    "Buffer: pH = pKa + log([A-]/[HA]). This neglects activity coefficients, so buffer values are marked medium confidence.",
+    "Salt of a weak acid (e.g. sodium acetate): the anion hydrolyses with Kb = Kw/Ka; solved as the mirror weak-base problem."
+  ],
+  "limits": [
+    "Activity coefficients are neglected (ideal dilute solutions).",
+    "Only monoprotic weak acids with a transcribed pKa are supported.",
+    "Polyprotic systems beyond the first dissociation are not modelled."
+  ],
+  "sources": [
+    "pKa values: data/pka.csv rows cite their tables (GWU CLAS, UT Austin gchem).",
+    "Kw = 1.0e-14 at 25 C: CRC Handbook standard value / thermodynamic definition.",
+    "Method: LibreTexts, 'Acid-Base Equilibria' (open textbook), https://chem.libretexts.org"
+  ]
+}

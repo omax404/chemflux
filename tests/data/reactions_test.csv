@@ -1,0 +1,27 @@
+case_id,family,substrate_smiles,expected_products,dataset,record_id,source
+oxid-butan1ol,oxidation,CCCCO,CCCC=O,cf-textbook-v1,cf-textbook-v1:oxid-butan1ol,textbook: Clayden 2e - primary alcohol to aldehyde (PCC)
+oxid-cyclohexanol,oxidation,OC1CCCCC1,O=C1CCCCC1,cf-textbook-v1,cf-textbook-v1:oxid-cyclohexanol,textbook: Clayden 2e - secondary alcohol to ketone (Jones/PCC)
+oxid-benzylalcohol,oxidation,OCc1ccccc1,O=Cc1ccccc1,cf-textbook-v1,cf-textbook-v1:oxid-benzylalcohol,textbook: Clayden 2e - benzylic alcohol to benzaldehyde (PCC)
+oxid-pentanal,oxidation,CCCCC=O,CCCCC(=O)O,cf-textbook-v1,cf-textbook-v1:oxid-pentanal,textbook: Clayden 2e - aldehyde to carboxylic acid
+ester-propionic,esterification,CCC(=O)O,CCC(=O)OC,cf-textbook-v1,cf-textbook-v1:ester-propionic,textbook: Clayden 2e - Fischer esterification
+ester-benzoic,esterification,O=C(O)c1ccccc1,COC(=O)c1ccccc1,cf-textbook-v1,cf-textbook-v1:ester-benzoic,textbook: Clayden 2e - Fischer esterification
+amid-butyric,amidation,CCCC(=O)O,CCCC(N)=O,cf-textbook-v1,cf-textbook-v1:amid-butyric,textbook: Clayden 2e - amide from carboxylic acid + ammonia
+acylcl-benzoic,substitution,O=C(O)c1ccccc1,O=C(Cl)c1ccccc1,cf-textbook-v1,cf-textbook-v1:acylcl-benzoic,textbook: Clayden 2e - SOCl2 conversion to acyl chloride
+salt-benzoate,salt_formation,O=C(O)c1ccccc1,O=C([O-])c1ccccc1,cf-textbook-v1,cf-textbook-v1:salt-benzoate,textbook: Clayden 2e - carboxylate salt with NaOH
+sapon-methylpropionate,saponification,CCC(=O)OC,CCC(=O)[O-],cf-textbook-v1,cf-textbook-v1:sapon-methylpropionate,textbook: Clayden 2e - ester hydrolysis under base
+sapon-methylbenzoate,saponification,COC(=O)c1ccccc1,O=C([O-])c1ccccc1,cf-textbook-v1,cf-textbook-v1:sapon-methylbenzoate,textbook: Clayden 2e - ester hydrolysis under base
+nit-toluene,nitration_aromatic,Cc1ccccc1,Cc1ccc([N+](=O)[O-])cc1;Cc1cccc([N+](=O)[O-])c1;Cc1ccccc1[N+](=O)[O-],cf-textbook-v1,cf-textbook-v1:nit-toluene,textbook: Clayden 2e - nitration of toluene (o/m/p mixture)
+nit-chlorobenzene,nitration_aromatic,Clc1ccccc1,O=[N+]([O-])c1ccc(Cl)cc1;O=[N+]([O-])c1cccc(Cl)c1;O=[N+]([O-])c1ccccc1Cl,cf-textbook-v1,cf-textbook-v1:nit-chlorobenzene,textbook: Clayden 2e - nitration of chlorobenzene (o/m/p mixture)
+chlor-benzene-test,halogenation_aromatic,Clc1ccccc1,Clc1ccc(Cl)cc1;Clc1cccc(Cl)c1;Clc1ccccc1Cl,cf-textbook-v1,cf-textbook-v1:chlor-benzene-test,textbook: Clayden 2e - further chlorination gives o/m/p isomers
+brom-toluene,halogenation_aromatic,Cc1ccccc1,Cc1ccc(Br)cc1;Cc1cccc(Br)c1;Cc1ccccc1Br,cf-textbook-v1,cf-textbook-v1:brom-toluene,textbook: Clayden 2e - bromination of toluene (o/m/p mixture)
+dibrom-propene,halogenation_alkene,C=CC,CC(Br)CBr,cf-textbook-v1,cf-textbook-v1:dibrom-propene,textbook: Clayden 2e - bromination of propene
+dibrom-cyclohexene,halogenation_alkene,C1=CCCCC1,BrC1CCCCC1Br,cf-textbook-v1,cf-textbook-v1:dibrom-cyclohexene,textbook: Clayden 2e - bromination of cyclohexene
+hydrog-cyclohexene,hydrogenation,C1=CCCCC1,C1CCCCC1,cf-textbook-v1,cf-textbook-v1:hydrog-cyclohexene,textbook: Clayden 2e - catalytic hydrogenation
+hydrog-styrene,hydrogenation,C=Cc1ccccc1,CCc1ccccc1,cf-textbook-v1,cf-textbook-v1:hydrog-styrene,textbook: Clayden 2e - catalytic hydrogenation
+hydrog-propene,hydrogenation,C=CC,CCC,cf-textbook-v1,cf-textbook-v1:hydrog-propene,textbook: Clayden 2e - catalytic hydrogenation
+red-butanone,reduction,CCC(C)=O,CCC(C)O,cf-textbook-v1,cf-textbook-v1:red-butanone,textbook: Clayden 2e - NaBH4 reduction of ketones
+red-benzaldehyde,reduction,O=Cc1ccccc1,OCc1ccccc1,cf-textbook-v1,cf-textbook-v1:red-benzaldehyde,textbook: Clayden 2e - NaBH4 reduction of aldehydes
+red-3pentanone,reduction,CCC(=O)CC,CCC(O)CC,cf-textbook-v1,cf-textbook-v1:red-3pentanone,textbook: Clayden 2e - NaBH4 reduction of ketones
+dehyd-propanol,dehydration,CCCO,C=CC,cf-textbook-v1,cf-textbook-v1:dehyd-propanol,textbook: Clayden 2e - acid-catalysed elimination
+dehyd-2butanol,dehydration,CCC(C)O,C=CCC;CC=CC,cf-textbook-v1,cf-textbook-v1:dehyd-2butanol,textbook: Clayden 2e - butenes from 2-butanol (Zaitsev mixture)
+dehyd-1butanol,dehydration,CCCCO,C=CCC,cf-textbook-v1,cf-textbook-v1:dehyd-1butanol,textbook: Clayden 2e - acid-catalysed elimination

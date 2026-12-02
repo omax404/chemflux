@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ChemFlux Universal</title>
+    <meta name="theme-color" content="#0b6b61" />
+    <link rel="stylesheet" href="/src/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <h1>ChemFlux</h1>
+      <button type="button" id="btn-palette" class="btn">Rechercher <kbd>Ctrl K</kbd></button>
+      <div class="input-row">
+        <input id="smiles-input" aria-label="Molécule" placeholder="Nom (aspirin, caffeine…) ou code SMILES" />
+        <button type="button" id="btn-load" class="btn">Charger</button>
+        <button type="button" id="btn-save-notebook" class="btn">Enregistrer</button>
+      </div>
+      <button type="button" id="btn-theme" class="btn">Thème sombre</button>
+      <div id="health" class="health" title="État du serveur">Connexion…</div>
+    </header>
+
+    <main>
+      <nav id="sidebar" aria-label="Outils">
+        <details open>
+          <summary>Molécule</summary>
+          <button type="button" id="btn-analyse">Analyse</button>
+          <button type="button" id="btn-3d">Vue 3D</button>
+          <button type="button" id="btn-torsion">Énergie de torsion</button>
+          <button type="button" id="btn-predict">Réactions possibles</button>
+          <button type="button" id="btn-search">Bibliothèque</button>
+        </details>
+        <details open>
+          <summary>Calculs</summary>
+          <button type="button" id="btn-thermo">Thermodynamique</button>
+          <button type="button" id="btn-equilibrium">Équilibres</button>
+          <button type="button" id="btn-kinetics">Cinétique</button>
+        </details>
+        <details open>
+          <summary>Laboratoire</summary>
+          <button type="button" id="btn-bench">Paillasse</button>
+          <button type="button" id="btn-tp">TP organique</button>
+          <button type="button" id="btn-mech">Mécanismes</button>
+          <button type="button" id="btn-lab">Mélanges</button>
+          <button type="button" id="btn-titrate">Titrage</button>
+        </details>
+        <details open>
+          <summary>Cahier</summary>
+          <button type="button" id="btn-load-notebook">Cahiers enregistrés</button>
+        </details>
+        <details open>
+          <summary>En ligne (internet requis)</summary>
+          <a href="https://atomsim.fly.dev/?n=2&amp;l=1&amp;view=spectrum&amp;tour=break-the-physics" target="_blank" rel="noopener noreferrer">AtomSim : spectres atomiques &#8599;</a>
+        </details>
+      </nav>
+
+      <section id="bench" class="hidden" aria-label="Paillasse">
+        <div class="bench-col">
+          <h2>Réactifs</h2>
+          <label>Solution<select id="bench-species"></select></label>
+          <label>Concentration (mol/L)<input id="bench-molarity" value="0.1" inputmode="decimal" /></label>
+          <label>Volume (mL)<input id="bench-ml" value="25" inputmode="decimal" /></label>
+          <button type="button" id="bench-pour" class="btn primary">Verser dans le bécher</button>
+          <button type="button" id="bench-water" class="btn">Ajouter de l'eau</button>
+          <h2>Burette (50 mL)</h2>
+          <label>Titrant<select id="bench-titrant"></select></label>
+          <label>Concentration du titrant (mol/L)<input id="bench-titrant-m" value="0.1" inputmode="decimal" /></label>
+          <div class="drops">
+            <button type="button" class="btn" data-drop="0.05">1 goutte (0,05 mL)</button>
+            <button type="button" class="btn" data-drop="0.5">0,5 mL</button>
+            <button type="button" class="btn" data-drop="1">1 mL</button>
+            <button type="button" class="btn" data-drop="5">5 mL</button>
+          </div>
+          <button type="button" id="bench-refill" class="btn">Remplir la burette</button>
+          <label>Indicateur<select id="bench-indicator"></select></label>
+        </div>
+        <div class="bench-col bench-center">
+          <div class="meter"><span>pH</span><output id="bench-ph">--</output></div>
+          <div id="bench-volume"></div>
+          <div>Température estimée : <output id="bench-temp">25.0 °C</output></div>
+          <div id="bench-heat-note" class="bench-note hidden">Pas d'estimation : la chaleur d'un acide faible avec une base n'est pas modélisée.</div>
+          <div id="bench-glass"></div>
+          <div id="bench-indicator-text"></div>
+          <div id="bench-error" class="error hidden" role="alert"></div>
+          <div class="drops">
+            <button type="button" id="bench-undo" class="btn">Annuler</button>
+            <button type="button" id="bench-reset" class="btn">Vider le bécher</button>
+            <button type="button" id="bench-export" class="btn">Exporter le journal (CSV)</button>
+          </div>
+          <p class="bench-note">Modèle : solutions aqueuses idéales et diluées, volumes additifs, pH et solubilité à 25 °C. Température : bécher isolé, ajouts à 25 °C, acide fort avec base forte seulement. Non modélisés : autres chaleurs de réaction, gaz, vitesse, redox, ions complexes. Couleurs indicatives. Ne pas utiliser pour préparer une vraie manipulation.</p>
+        </div>
+        <div class="bench-col">
+          <h2>Précipités</h2><div id="bench-solids"></div>
+          <div id="bench-curve"></div>
+          <h2>En solution</h2><div id="bench-ions"></div>
+          <h2>Journal</h2><ol id="bench-log" reversed></ol>
+        </div>
+      </section>
+
+      <section id="tp" class="hidden" lang="fr" aria-label="TP de chimie organique">
+        <nav id="tp-tabs" aria-label="Postes de TP"></nav>
+        <div class="bench-col" id="tp-controls"></div>
+        <div class="bench-col bench-center">
+          <div id="tp-stage" class="rule-tag"></div>
+          <h2 id="tp-title"></h2>
+          <div id="tp-message" class="hidden" role="alert"></div>
+          <div id="tp-view"></div>
+        </div>
+        <div class="bench-col">
+          <h2>Principe</h2><p id="tp-why"></p>
+          <h2>Observation</h2><p id="tp-status" aria-live="polite"></p>
+          <p class="bench-note">Simulation pédagogique de l'ordre des gestes et de la sécurité. Aucune cinétique, aucun rendement ni équilibre liquide-vapeur simulé. Ne remplace pas l'encadrement en laboratoire.</p>
+        </div>
+      </section>
+
+      <section id="mech" class="hidden" lang="fr" aria-label="Mécanismes réactionnels">
+        <div class="mech-side">
+          <input id="mech-search" aria-label="Rechercher une réaction" placeholder="Rechercher" />
+          <select id="mech-family" aria-label="Famille"></select>
+          <div id="mech-list"></div>
+        </div>
+        <div class="mech-main">
+          <div id="mech-equation"></div>
+          <div id="mech-count"></div><h2 id="mech-step-title"></h2>
+          <svg id="mech-svg" viewBox="0 0 600 380" role="img" aria-label="Mécanisme"></svg>
+          <div id="mech-info" aria-live="polite"></div>
+          <div class="mech-controls">
+            <button type="button" id="mech-prev">Précédent</button>
+            <button type="button" id="mech-play" class="primary">Lecture</button>
+            <button type="button" id="mech-next">Suivant</button>
+          </div>
+          <input type="range" id="mech-slider" min="0" max="2" step="0.01" value="0" aria-label="Chronologie" />
+        </div>
+        <div class="mech-side" id="mech-explain"></div>
+      </section>
+
+      <div class="workspace">
+        <section id="editor-pane"><div id="ketcher-root"></div></section>
+        <section class="history hidden" aria-label="Résultats récents">
+          <h2>Résultats récents</h2>
+          <div id="history-list"></div>
+        </section>
+      </div>
+
+      <aside id="inspector" aria-label="Résultats">
+        <h2 id="tool-title">Résultats</h2>
+        <div id="tool-form"></div>
+        <div id="error-banner" class="error hidden" role="alert"></div>
+        <div id="results" aria-live="polite"><p class="empty">Dessinez une molécule, puis choisissez un outil.</p></div>
+      </aside>
+    </main>
+
+    <dialog id="modal-3d">
+      <div class="modal-header">
+        <h2>Vue 3D</h2>
+        <div class="modal-controls">
+          <span id="energy-label"></span>
+          <button type="button" id="btn-spin" class="btn">Rotation</button>
+          <button type="button" id="btn-animate" class="btn">Animer la torsion</button>
+          <button type="button" id="btn-close-3d" class="btn">Fermer</button>
+        </div>
+      </div>
+      <div id="viewer-3d"></div>
+    </dialog>
+
+    <dialog id="modal-chart" aria-label="Graphe agrandi">
+      <form method="dialog" class="modal-header"><span></span><button class="btn">Fermer</button></form>
+      <div id="chart-large"></div>
+    </dialog>
+
+    <dialog id="palette" aria-label="Recherche rapide">
+      <input id="palette-input" aria-label="Search tools and molecules" placeholder="Outil ou molécule" autocomplete="off" />
+      <ul id="palette-list"></ul>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
