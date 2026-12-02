@@ -146,3 +146,16 @@ make test      # 150+ tests: API contracts, RDKit reference properties,
                # offline bundling, thermo/equilibrium/lab/kinetics math
 make report    # prints the per-family coverage/precision table
 ```
+
+## Public deployment (Render)
+
+The root `render.yaml` defines a free Docker web service. In Render, create a
+new Blueprint and connect this repository; Render builds the frontend and
+serves it with Flask through Gunicorn. The health check uses `/api/health`.
+Free instances may sleep when idle, and their filesystem is ephemeral, so
+saved notebooks are not durable across restarts or redeploys.
+
+The notebook API currently has no user authentication or per-user isolation.
+On a public deployment, saved notebooks share one store and must not contain
+private or sensitive research. Add authentication and persistent per-user
+storage before using the public service for confidential or durable notebooks.
