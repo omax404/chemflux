@@ -262,75 +262,79 @@ main:is(.bench-open, .tp-open, .mech-open) > :is(.workspace, #inspector) { displ
   .workspace { height: 640px; }
 }
 
-/* ===== Premium layer ===== */
-/* Direction: printed lab notebook. Warm paper, ink, one cobalt accent (bromothymol blue).
-   Flat surfaces, hairlines, serif display, mono for data. No gradients, no blur, no glow. */
+/* Software direction: near-white lab surfaces, a pink action accent and locally bundled IBM Plex. */
 :root {
   color-scheme: light;
-  --bg: #f3f1ec; --panel: #faf9f6; --sunk: #eeece6; --hover: #e6e3db;
-  --line: #d8d4c9; --line-strong: #b9b4a6;
-  --text: #17181a; --muted: #5d5f63;
-  --accent: #1f3fbf; --on-accent: #fff; --tint: #e4e8f6;
+  --bg: #f7f7f5; --panel: #fff; --sunk: #ebebe8; --hover: #e3e3df;
+  --line: #d7d7d3; --line-strong: #b7b7b3;
+  --text: #171718; --muted: #5c5b5c;
+  --accent: #d0106f; --on-accent: #fff; --tint: #fae3ee;
   --good: #2b6b3c; --warn: #8a5a00; --bad: #a3202c; --bad-tint: #f8e8e8;
-  --r: 4px; --r-lg: 6px;
+  --r: 8px; --r-lg: 12px;
   --sans: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --display: "Newsreader", Georgia, "Times New Roman", serif;
+  --display: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --mono: "IBM Plex Mono", "Cascadia Mono", Consolas, monospace;
-  --label: 500 10.5px/1.2 var(--mono);
+  --label: 500 13px/1.35 var(--mono);
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px;
+  --tap-target: 44px;
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f1114; --panel: #15181c; --sunk: #121418; --hover: #1d2127;
-  --line: #272c33; --line-strong: #3a414a;
-  --text: #e9e7e1; --muted: #9ba0a8;
-  --accent: #8ea6ff; --on-accent: #0b1233; --tint: #1a2140;
-  --good: #6fcf8f; --warn: #e0b24a; --bad: #ff8a93; --bad-tint: #2c1a1d;
+  --bg: #111114; --panel: #19191d; --sunk: #16161a; --hover: #24242a;
+  --line: #34343b; --line-strong: #4a4a52;
+  --text: #f3f1f3; --muted: #b5afb4;
+  --accent: #ff6ba8; --on-accent: #240611; --tint: #331526;
+  --good: #73d49a; --warn: #edbf64; --bad: #ff8799; --bad-tint: #351a22;
 }
 html { -webkit-font-smoothing: antialiased; }
-body { font: 14px/1.55 var(--sans); }
+body { font: 15px/1.55 var(--sans); }
 ::selection { background: color-mix(in srgb, var(--accent) 25%, transparent); }
 * { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 
 .topbar { gap: 12px; min-height: 56px; padding: 0 20px; background: var(--panel); border-bottom: 1px solid var(--line-strong); }
-.topbar h1 { width: auto; min-width: 0; margin-right: 8px; font: 600 23px var(--display); letter-spacing: -.01em; }
-.topbar h1::after { content: "UNIVERSAL"; margin-left: 10px; font: var(--label); letter-spacing: .16em; color: var(--muted); vertical-align: 3px; }
+.topbar h1 { width: auto; min-width: 0; margin-right: 8px; font: 600 21px/1.2 var(--display); letter-spacing: -.02em; }
+.brand-suffix { margin-left: 8px; color: var(--muted); font: 500 13px/1 var(--mono); letter-spacing: 0; vertical-align: 2px; }
 
-.btn, #inspector button, #tp-tabs button, .mech-controls button, .enlarge-btn { border-radius: var(--r); border-color: var(--line-strong); background: var(--panel); transition: background .12s, border-color .12s, color .12s; }
-:is(.btn, #inspector button, #tp-tabs button, .mech-controls button):hover { background: var(--hover); border-color: var(--text); }
-.btn.primary, #inspector button.primary, .mech-controls .primary { background: var(--text); border-color: var(--text); color: var(--bg); font-weight: 500; }
-.btn.primary:hover, #inspector button.primary:hover, .mech-controls .primary:hover { background: var(--text); filter: none; opacity: .86; }
+.btn, #inspector button, #tp-tabs button, .mech-controls button, .enlarge-btn { border-radius: var(--r); border-color: var(--line-strong); background: var(--panel); transition: background .12s, border-color .12s, color .12s, transform .12s; }
+:is(.btn, #inspector button, #tp-tabs button, .mech-controls button):hover { background: var(--hover); border-color: var(--text); transform: translateY(-1px); }
+:is(.btn, #inspector button, #tp-tabs button, .mech-controls button):active { transform: translateY(1px); }
+.btn.primary, #inspector button.primary, .mech-controls .primary { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 500; }
+.btn.primary:hover, #inspector button.primary:hover, .mech-controls .primary:hover { background: var(--accent); filter: none; opacity: .9; }
 :is(.topbar, #inspector, #bench, #tp, #mech, dialog) :is(input:not([type="checkbox"]):not([type="range"]), select, textarea) { background: var(--panel); border-color: var(--line-strong); }
 :is(.topbar, #inspector, #bench, #tp, #mech, dialog) :is(input, select, textarea):focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
-kbd { margin-left: 8px; border-radius: 3px; background: var(--sunk); }
-.health { font: 500 11.5px var(--mono); }
+kbd { margin-left: 8px; border-radius: 3px; background: var(--sunk); font-size: 12px; }
+.health { font: 500 13px var(--mono); }
 
 #sidebar { padding: 8px 14px 16px; background: var(--sunk); }
-#sidebar summary { display: block; margin-top: 12px; padding: 0 0 7px; font: var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); list-style: none; }
+#sidebar summary { display: block; margin-top: 12px; padding: 0 0 7px; font: var(--label); letter-spacing: 0; text-transform: none; color: var(--muted); border-bottom: 1px solid var(--line); list-style: none; }
 #sidebar summary::-webkit-details-marker { display: none; }
 #sidebar :is(button, a) { position: relative; min-height: 32px; padding: 5px 8px; border-radius: 0; font-size: 13.5px; }
 #sidebar details > :is(button, a):first-of-type { margin-top: 6px; }
-#sidebar :is(button, a):hover { background: var(--hover); }
-#sidebar button.active { background: transparent; color: var(--accent); font-weight: 600; box-shadow: inset 2px 0 0 var(--accent); }
+#sidebar :is(button, a) { transition: background .12s, color .12s, transform .12s; }
+#sidebar :is(button, a):hover { background: var(--hover); transform: translateY(-1px); }
+#sidebar button.active { background: var(--tint); color: var(--accent); font-weight: 600; box-shadow: inset 2px 0 0 var(--accent); }
 
 #inspector { padding: 20px; gap: 14px; background: var(--sunk); }
-#inspector h2 { font: 600 24px var(--display); letter-spacing: -.01em; }
-.bench-col h2, .history h2, #mech-explain h3 { margin: 10px 0 0; padding-bottom: 6px; font: var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); border-bottom: 1px solid var(--line); }
-#tp-title, .mech-main h2 { font: 600 24px var(--display); letter-spacing: -.01em; }
+#inspector h2 { font: 600 23px/1.2 var(--display); letter-spacing: -.02em; }
+.bench-col h2, .history h2, #mech-explain h3 { margin: 10px 0 0; padding-bottom: 6px; font: var(--label); letter-spacing: 0; text-transform: none; color: var(--muted); border-bottom: 1px solid var(--line); }
+#tp-title, .mech-main h2 { font: 600 23px/1.2 var(--display); letter-spacing: -.02em; }
 
 .card { padding: 18px; border-radius: var(--r-lg); background: var(--panel); }
-.card h3 { margin: 0 0 12px; font: var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.card h3 { margin: 0 0 12px; font: var(--label); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .card td, .tp-table :is(td, th), #bench td { border-bottom: 1px dotted var(--line-strong); }
 .card tr:last-child td { border-bottom: 0; }
 td.v { text-align: right; font: 500 12.5px var(--mono); font-variant-numeric: tabular-nums; }
-.hero { font: 500 38px/1.1 var(--display); letter-spacing: -.02em; color: var(--text); }
-.badge { font: 500 10.5px var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.src { font: 400 11.5px/1.5 var(--mono); }
-.group-chip { padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 3px; background: transparent; color: var(--text); font: 500 11.5px var(--mono); }
+.hero { font: 500 36px/1.12 var(--display); letter-spacing: -.025em; color: var(--text); }
+.badge { font: 500 13px/1.3 var(--mono); letter-spacing: 0; text-transform: none; }
+.src { font: 400 13px/1.5 var(--mono); }
+.group-chip { padding: 2px 8px; border: 1px solid var(--line-strong); border-radius: 3px; background: transparent; color: var(--text); font: 500 13px/1.35 var(--mono); }
+.ids { color: var(--muted); font-size: 13px; }
 .formula, #mech-equation, .tp-eq { font-family: var(--sans); font-weight: 500; }
-.empty { padding: 36px 20px; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); font: 400 17px/1.4 var(--display); color: var(--muted); }
+.empty { padding: 36px 20px; border: 1px dashed var(--line-strong); border-radius: var(--r-lg); font: 400 17px/1.45 var(--sans); color: var(--muted); }
 
 .meter { border-radius: var(--r-lg); background: var(--panel); }
-.meter span { font: var(--label); letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.meter span { font: var(--label); letter-spacing: 0; text-transform: none; color: var(--muted); }
 .meter output { font: 500 44px var(--display); font-variant-numeric: tabular-nums; color: var(--text); }
 #mech-equation { border-radius: var(--r-lg); }
 #mech-svg text { font-family: var(--sans); }
@@ -346,8 +350,8 @@ dialog::backdrop { background: rgba(12, 14, 18, .5); }
 dialog[open] { animation: cf-fade .14s ease-out; }
 @keyframes cf-fade { from { opacity: 0; } to { opacity: 1; } }
 
-.editor-skeleton { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #fff; color: #5d5f63; font: 500 12px var(--mono); letter-spacing: .04em; }
-.editor-skeleton .spin { width: 140px; height: 2px; border: 0; border-radius: 0; background: linear-gradient(90deg, #d8d4c9 0 40%, #1f3fbf 40% 60%, #d8d4c9 60%) 0 0 / 250% 100%; animation: cf-load 1.1s linear infinite; }
+.editor-skeleton { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #fff; color: var(--muted); font: 500 13px var(--mono); letter-spacing: 0; }
+.editor-skeleton .spin { width: 140px; height: 2px; border: 0; border-radius: 0; background: linear-gradient(90deg, var(--line) 0 40%, var(--accent) 40% 60%, var(--line) 60%) 0 0 / 250% 100%; animation: cf-load 1.1s linear infinite; }
 @keyframes cf-load { to { background-position: -150% 0; } }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
@@ -357,3 +361,94 @@ dialog[open] { animation: cf-fade .14s ease-out; }
 .empty::before { content: ""; order: 1; flex-basis: 100%; height: 0; }
 .empty > * { order: 2; }
 #inspector .empty :is(button, .example) { font: 500 12px var(--mono); letter-spacing: 0; }
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 8px;
+  left: 8px;
+  padding: 10px 14px;
+  transform: translateY(-150%);
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+}
+.skip-link:focus { transform: translateY(0); }
+#btn-tools { display: none; }
+
+@media (max-width: 1000px) {
+  .topbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--space-2);
+    min-height: 0;
+    padding: var(--space-2) var(--space-4);
+  }
+  .topbar h1 { grid-column: 1; }
+  #btn-tools { display: inline-flex; grid-column: 2; }
+  #btn-palette { grid-column: 3; width: auto; justify-content: center; }
+  .input-row {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: var(--space-2);
+  }
+  #smiles-input { width: 100%; max-width: none; }
+  #btn-theme { grid-column: 1; width: auto; }
+  .topbar .health { grid-column: 2 / -1; justify-self: end; }
+  .topbar :is(.btn, input) { height: var(--tap-target); min-height: var(--tap-target); }
+  .topbar button#btn-tools, .topbar button#btn-palette, .topbar button#btn-load,
+  .topbar button#btn-save-notebook, .topbar button#btn-theme, .topbar #smiles-input {
+    height: var(--tap-target);
+    min-height: var(--tap-target);
+  }
+
+  #sidebar { display: none; border-right: 0; border-bottom: 1px solid var(--line); }
+  #sidebar.mobile-open { display: block; }
+  #sidebar summary, #sidebar :is(button, a) { min-height: var(--tap-target); }
+  .workspace { height: clamp(420px, 68svh, 640px); }
+  #inspector { border-top: 1px solid var(--line); border-left: 0; }
+}
+
+@media (max-width: 600px) {
+  .topbar { padding: var(--space-2) var(--space-3); }
+  .topbar h1 { font-size: 21px; }
+  .brand-suffix { display: none; }
+  #btn-palette { padding-inline: 10px; }
+  #btn-palette kbd { display: none; }
+  body { font-size: 15px; }
+}
+
+body { font-size: 16px; }
+label { font-size: 14px; }
+.health, .history-card span, .src, .ids, .badge, .note, .bench-note, .muted-line,
+.mech-src, #mech-info, #mech-explain h4, #tp-stage, #mech-count { font-size: 13px; }
+td.v, .group-chip, .arrow, .card details, #bench table, #bench-log, #tp-tabs button,
+.tp-steps, #mech-list small, .chart text, .tp-art text, .glass text,
+#inspector .learn-btn, #inspector .copy-smiles, #inspector .tabs button,
+#inspector .example { font-size: 13px; }
+#sidebar :is(button, a) { font-size: 15px; }
+.history-card { transition: border-color .12s, transform .12s; }
+.history-card:hover { transform: translateY(-2px); }
+.history-card:active { transform: translateY(1px); }
+:is(.btn, #inspector button, #tp-tabs button, .mech-controls button):focus-visible {
+  transform: translateY(-1px);
+}
+#sidebar :is(button, a):focus-visible { background: var(--tint); transform: translateY(-1px); }
+
+@media (max-width: 1000px) {
+  #inspector button, #inspector .tabs button, #inspector .learn-btn, #inspector .copy-smiles,
+  #inspector .example, #tp-tabs button, #mech .mech-controls button, .bench-col .btn,
+  #palette-list button, #modal-3d .btn, #modal-chart .btn {
+    height: auto;
+    min-height: var(--tap-target);
+    padding-block: var(--space-2);
+    font-size: 15px;
+  }
+  #inspector :is(input:not([type="checkbox"]):not([type="range"]), select, textarea),
+  #bench :is(input:not([type="checkbox"]):not([type="range"]), select, textarea),
+  #tp :is(input:not([type="checkbox"]):not([type="range"]), select, textarea),
+  #mech :is(input:not([type="checkbox"]):not([type="range"]), select, textarea) {
+    height: var(--tap-target);
+  }
+}

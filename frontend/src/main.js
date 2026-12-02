@@ -6,8 +6,6 @@ import "@fontsource/ibm-plex-sans/latin-500.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "@fontsource/ibm-plex-mono/latin-400.css";
 import "@fontsource/ibm-plex-mono/latin-500.css";
-import "@fontsource/newsreader/latin-500.css";
-import "@fontsource/newsreader/latin-600.css";
 import { api } from "./api.js";
 import { load3D, show3D, toggleSpin, playFrames } from "./viewer3d.js";
 import {
@@ -38,6 +36,26 @@ import("./ketcher-island.jsx")
   });
 
 const $ = (id) => document.getElementById(id);
+
+const sidebar = $("sidebar");
+const toolsButton = $("btn-tools");
+const mobileNav = window.matchMedia("(max-width: 1000px)");
+function setMobileNav(open) {
+  sidebar.classList.toggle("mobile-open", open);
+  toolsButton.setAttribute("aria-expanded", String(open));
+}
+function syncMobileNav(query) {
+  sidebar.querySelectorAll("details").forEach((section) => { section.open = !query.matches; });
+  setMobileNav(false);
+}
+syncMobileNav(mobileNav);
+mobileNav.addEventListener("change", syncMobileNav);
+toolsButton.addEventListener("click", () => {
+  setMobileNav(!sidebar.classList.contains("mobile-open"));
+});
+sidebar.addEventListener("click", (event) => {
+  if (mobileNav.matches && event.target.closest("button")) setMobileNav(false);
+});
 
 /* ------------------------------------------------------------------ health */
 api("/api/health")

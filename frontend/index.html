@@ -1,26 +1,31 @@
 <!doctype html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-theme="light" data-type="software" data-radius="soft" data-buttons="solid">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ChemFlux Universal</title>
-    <meta name="theme-color" content="#0b6b61" />
+    <title>ChemFlux Universal | Plateforme de chimie</title>
+    <meta name="description" content="Dessinez, analysez et visualisez des molécules en 3D, puis explorez les réactions et simulations d'un laboratoire virtuel de chimie." />
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#f7f7f5" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#main-content">Aller au contenu principal</a>
     <header class="topbar">
-      <h1>ChemFlux</h1>
+      <h1 aria-label="ChemFlux Universal">ChemFlux <span class="brand-suffix" aria-hidden="true">Universal</span></h1>
+      <button type="button" id="btn-tools" class="btn" aria-controls="sidebar" aria-expanded="false">Outils</button>
       <button type="button" id="btn-palette" class="btn">Rechercher <kbd>Ctrl K</kbd></button>
       <div class="input-row">
         <input id="smiles-input" aria-label="Molécule" placeholder="Nom (aspirin, caffeine…) ou code SMILES" />
-        <button type="button" id="btn-load" class="btn">Charger</button>
+        <button type="button" id="btn-load" class="btn primary">Charger</button>
         <button type="button" id="btn-save-notebook" class="btn">Enregistrer</button>
       </div>
       <button type="button" id="btn-theme" class="btn">Thème sombre</button>
       <div id="health" class="health" title="État du serveur">Connexion…</div>
     </header>
 
-    <main>
+    <main id="main-content">
       <nav id="sidebar" aria-label="Outils">
         <details open>
           <summary>Molécule</summary>
