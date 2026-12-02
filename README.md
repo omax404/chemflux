@@ -1,3 +1,4 @@
+<img width="1024" height="1024" alt="chemflux_universal_logo" src="https://github.com/user-attachments/assets/df006ec3-2d5e-42d3-b7f4-723d0a628b64" />
 # ChemFlux Universal
 
 An extensible chemistry platform: draw a structure, analyse it, view it in 3D,
