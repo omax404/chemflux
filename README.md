@@ -1,16 +1,17 @@
 <img width="1024" height="1024" alt="chemflux_universal_logo" src="https://github.com/user-attachments/assets/df006ec3-2d5e-42d3-b7f4-723d0a628b64" />
 # ChemFlux Universal
 
-An extensible chemistry platform: draw a structure, analyse it, view it in 3D,
-predict reactions, simulate a virtual lab. Built for engineering students and
-researchers. **Every result shows its value, units, method, data source and
-confidence (high/medium/low). If nothing can answer, it returns
-"no prediction" — never an invented product, number or property.**
+A modular, offline-first chemistry workbench: draw a structure, inspect
+descriptors, view 3D conformers, run rule-based reaction prediction, and
+simulate a virtual lab. Built as an engineering-student project. **Every result
+shows its value, units, method, data source, and confidence (high/medium/low).
+When nothing can answer, it returns "no prediction" instead of inventing a value.**
 
-Status: **all seven roadmap phases implemented** (P1 Foundation, P2 Reaction
-engine, P3 Thermodynamics + equilibrium, P4 3D + animation, P5 Virtual lab,
-P6 Kinetics, P7 Notebook + packaging + learning layer). Stretch goals (NMR/IR/MS
-prediction, orbitals, ML property models, CDX) are *not* implemented, by design.
+Status: **core roadmap phases implemented** (Foundation, Reaction engine,
+Thermodynamics + equilibrium, 3D + torsion scan, Virtual lab, Kinetics,
+Notebook + packaging + learning layer), plus A vs B molecule comparison,
+CSV/PDF export, and a native Windows desktop wrapper (`desktop.py` / `pywebview`).
+Developed with AI-assisted coding and verified locally with RDKit and pytest.
 
 ## Quick start (one command each)
 
@@ -83,8 +84,10 @@ Every failure returns `{error, code, hint}` (e.g. `INVALID_SMILES`,
 - Unverified but useful rows are marked `medium` confidence and are never used
   as test anchors.
 
-Current held-out results (`make report`): 26 cases across 12 families,
-coverage 1.000 and precision 1.000. This is a small curated set — see limits.
+Current regression check (`make report`): passes on a small curated set of 26
+textbook-derived cases across 12 families (`cf-textbook-v1`). Because the set
+is small and curated, these numbers are a sanity check on the rule engine,
+**not** a general benchmark against large reaction datasets such as USPTO or ORD.
 
 ## Offline verification procedure
 
@@ -130,14 +133,11 @@ coverage 1.000 and precision 1.000. This is a small curated set — see limits.
   (UFF fallback marked low confidence).
 - Torsion scans assume the selected dihedral is the chemistry of interest.
 
-**Frontend**
+**Frontend & packaging**
 - Ketcher 3.x ships as a React component, so React is vendored as its runtime
   host (MIT, Apache-2.0); the app code itself is plain ES modules.
-- The original `chemflux-pro` did not exist in the build environment; a
-  minimal legacy baseline (monolith props/3d/predict/search + checks) was
-  reconstructed first, then refactored into the plugin architecture per P1.
-
-**Windows/macOS**: developed and tested on Linux; paths are POSIX-style.
+- Built with AI-assisted development; core chemistry math, rule matching,
+  equilibrium solvers, and plugin contracts are tested with pytest and RDKit.
 
 ## Running tests
 
@@ -160,3 +160,8 @@ The notebook API currently has no user authentication or per-user isolation.
 On a public deployment, saved notebooks share one store and must not contain
 private or sensitive research. Add authentication and persistent per-user
 storage before using the public service for confidential or durable notebooks.
+
+## License
+
+Code is released under the [MIT License](LICENSE). Third-party dependency
+licenses and data provenance are documented in [LICENSES.md](LICENSES.md).
