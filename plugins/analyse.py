@@ -75,6 +75,7 @@ class AnalysePlugin:
             "smiles": mol_input.canonical_smiles,
             "drawing": structure(mol),
             "properties": props["properties"],
+            "drug_likeness": props.get("drug_likeness"),
             "envelope": props["envelope"],
             "functional_groups": groups,
             "warnings": warnings,

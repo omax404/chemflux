@@ -1,0 +1,18 @@
+{
+  "topic": "spectro",
+  "title": "Spectroscopie Infrarouge (bandes caractéristiques)",
+  "what_we_compute": "Identification des bandes d'absorption IR caractéristiques (en cm⁻¹) par détection SMARTS des groupes fonctionnels et synthèse d'une courbe de transmittance (%T) de 4000 à 400 cm⁻¹.",
+  "how_it_works": [
+    "Chaque motif fonctionnel de data/ir_bands.csv (O-H, N-H, C=O, C≡N, C=C, NO₂, C-O, C-X) est recherché dans la molécule via RDKit.",
+    "Les bandes détectées sont converties en profils lorentziens centrés sur leur nombre d'onde caractéristique et sommées en absorbance.",
+    "La transmittance synthétique est obtenue par la loi de Beer-Lambert : %T = 100 × 10^(-A(ν̃))."
+  ],
+  "limits": [
+    "Basé sur des tables de corrélation empiriques (niveau de confiance moyen), pas sur un calcul quantique DFT.",
+    "Les effets fins de conjugaison, de tension de cycle ou de solvant ne décalent pas automatiquement la position centrale.",
+    "La zone d'empreinte digitale (< 1500 cm⁻¹) est schématique et ne remplace pas un spectre expérimental."
+  ],
+  "sources": [
+    "Silverstein, Webster & Kiemle, Spectrometric Identification of Organic Compounds, 8e édition (Table 2.2)"
+  ]
+}

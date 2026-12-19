@@ -3,173 +3,213 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ChemFlux Universal</title>
-    <meta name="theme-color" content="#0b6b61" />
+    <title>ChemFlux</title>
+    <meta name="theme-color" content="#171717" />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23171717'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23F25623'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="/src/styles.css" />
   </head>
   <body>
-    <header class="topbar">
-      <h1>ChemFlux</h1>
-      <button type="button" id="btn-palette" class="btn">Rechercher <kbd>Ctrl K</kbd></button>
-      <div class="input-row">
-        <input id="smiles-input" aria-label="Molécule" placeholder="Nom (aspirin, caffeine…) ou code SMILES" />
-        <button type="button" id="btn-load" class="btn">Charger</button>
-        <button type="button" id="btn-save-notebook" class="btn">Enregistrer</button>
+    <div class="chassis">
+      <div class="shell">
+        <header class="topbar">
+          <div class="brand">
+            <h1>ChemFlux</h1>
+          </div>
+
+          <div class="command-bar">
+            <button type="button" id="btn-palette" class="cmd-search" title="Quick search (Ctrl+K)">
+              <svg class="cmd-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4a7 7 0 100 14 7 7 0 000-14zM16.5 16.5L21 21"/></svg>
+              <kbd>Ctrl K</kbd>
+            </button>
+            <div class="input-row">
+              <input id="smiles-input" aria-label="Molecule" data-i18n-placeholder="smiles-placeholder" placeholder="Name (aspirin, caffeine…) or SMILES" />
+              <button type="button" id="btn-load" class="btn primary">Load</button>
+            </div>
+          </div>
+
+          <div class="topbar-meta">
+            <div class="lang-switch" role="group" aria-label="Language">
+              <button type="button" class="lang-pill active" data-lang-btn="en">EN</button>
+              <button type="button" class="lang-pill" data-lang-btn="fr">FR</button>
+            </div>
+            <button type="button" id="btn-save-notebook" class="btn ghost">Save</button>
+            <button type="button" id="btn-load-notebook" class="btn ghost">Notebooks</button>
+            <button type="button" id="btn-focus" class="btn ghost" title="Focus (Alt+F)">Focus</button>
+            <button type="button" id="btn-prefs" class="btn ghost" title="Settings (Ctrl+,)">Settings</button>
+            <button type="button" id="btn-theme" class="btn ghost">Dark</button>
+          </div>
+        </header>
+
+        <main>
+          <nav id="sidebar" aria-label="Tools">
+            <details id="sec-mol" open>
+              <summary><span data-i18n="sec-mol-label">Molecule</span></summary>
+              <button type="button" id="btn-analyse">Analysis</button>
+              <button type="button" id="btn-compare">Compare (A vs B)</button>
+              <button type="button" id="btn-stereo">CIP Stereochemistry</button>
+              <button type="button" id="btn-3d">3D View</button>
+              <button type="button" id="btn-torsion">Torsion Energy</button>
+              <button type="button" id="btn-predict">Possible Reactions</button>
+              <button type="button" id="btn-mechgen">Free Mechanism</button>
+              <button type="button" id="btn-retro">Retrosynthesis</button>
+              <button type="button" id="btn-spectro">Spectroscopy</button>
+              <button type="button" id="btn-huckel">π Orbitals (Hückel)</button>
+              <button type="button" id="btn-search">Library</button>
+            </details>
+            <details id="sec-calc" open>
+              <summary><span data-i18n="sec-calc-label">Calculations</span></summary>
+              <button type="button" id="btn-stoich">Stoichiometry</button>
+              <button type="button" id="btn-thermo">Thermodynamics</button>
+              <button type="button" id="btn-equilibrium">Equilibria</button>
+              <button type="button" id="btn-kinetics">Kinetics</button>
+            </details>
+            <details id="sec-lab" open>
+              <summary><span data-i18n="sec-lab-label">Laboratory</span></summary>
+              <button type="button" id="btn-bench">Lab Bench</button>
+              <button type="button" id="btn-lab">Mixtures</button>
+              <button type="button" id="btn-titrate">Titration</button>
+            </details>
+          </nav>
+
+          <div class="splitter" id="split-left" role="separator" aria-orientation="vertical" title="Drag to resize, double-click to reset"></div>
+
+          <section id="bench" class="hidden" aria-label="Lab Bench">
+            <div class="bench-col">
+              <h2 data-i18n="bench-reagents">Reagents</h2>
+              <label><span data-i18n="bench-solution">Solution</span><select id="bench-species"></select></label>
+              <label><span data-i18n="bench-conc">Concentration (mol/L)</span><input id="bench-molarity" value="0.1" inputmode="decimal" /></label>
+              <label><span data-i18n="bench-vol">Volume (mL)</span><input id="bench-ml" value="25" inputmode="decimal" /></label>
+              <button type="button" id="bench-pour" class="btn primary" data-i18n="bench-pour">Pour into beaker</button>
+              <button type="button" id="bench-water" class="btn" data-i18n="bench-water">Add water</button>
+              <h2 data-i18n="bench-burette">Burette (50 mL)</h2>
+              <label><span data-i18n="bench-titrant">Titrant</span><select id="bench-titrant"></select></label>
+              <label><span data-i18n="bench-titrant-c">Titrant concentration (mol/L)</span><input id="bench-titrant-m" value="0.1" inputmode="decimal" /></label>
+              <div class="drops">
+                <button type="button" class="btn" data-drop="0.05" data-i18n="bench-drop">1 drop (0.05 mL)</button>
+                <button type="button" class="btn" data-drop="0.5">0.5 mL</button>
+                <button type="button" class="btn" data-drop="1">1 mL</button>
+                <button type="button" class="btn" data-drop="5">5 mL</button>
+              </div>
+              <button type="button" id="bench-refill" class="btn" data-i18n="bench-refill">Refill burette</button>
+              <label><span data-i18n="bench-indicator">Indicator</span><select id="bench-indicator"></select></label>
+            </div>
+            <div class="bench-col bench-center">
+              <div class="meter">
+                <div class="meter-head"><span>pH</span></div>
+                <output id="bench-ph">--</output>
+                <div class="meter-bars" id="bench-ph-bars" aria-hidden="true"></div>
+              </div>
+              <div id="bench-volume" class="telemetry-line"></div>
+              <div class="telemetry-line"><span data-i18n="bench-temp">Temperature</span>: <output id="bench-temp">25.0 °C</output></div>
+              <div id="bench-heat-note" class="bench-note hidden" data-i18n="bench-heat-note">Weak acid/base enthalpy not modeled.</div>
+              <div id="bench-glass"></div>
+              <div id="bench-indicator-text"></div>
+              <div id="bench-error" class="error hidden" role="alert"></div>
+              <div class="drops">
+                <button type="button" id="bench-undo" class="btn" data-i18n="bench-undo">Undo</button>
+                <button type="button" id="bench-reset" class="btn" data-i18n="bench-reset">Empty beaker</button>
+                <button type="button" id="bench-export" class="btn" data-i18n="bench-export">Export CSV</button>
+              </div>
+            </div>
+            <div class="bench-col">
+              <h2 data-i18n="bench-solids">Precipitates</h2><div id="bench-solids"></div>
+              <div id="bench-curve"></div>
+              <h2 data-i18n="bench-ions">In solution</h2><div id="bench-ions"></div>
+              <h2 data-i18n="bench-log">Log</h2><ol id="bench-log" reversed></ol>
+            </div>
+          </section>
+
+          <div class="workspace">
+            <section id="editor-pane"><div id="ketcher-root"></div></section>
+            <section class="history hidden" aria-label="Recent results">
+              <h2 data-i18n="recent-title">Recent</h2>
+              <div id="history-list"></div>
+            </section>
+          </div>
+
+          <div class="splitter" id="split-right" role="separator" aria-orientation="vertical" title="Drag to resize, double-click to reset"></div>
+
+          <aside id="inspector" aria-label="Results">
+            <div class="inspector-head">
+              <h2 id="tool-title">Inspector</h2>
+              <div class="insp-actions">
+                <button type="button" id="btn-export-csv" class="micro-btn" title="Export CSV">CSV</button>
+                <button type="button" id="btn-export-pdf" class="micro-btn" title="Print / PDF">PDF</button>
+              </div>
+            </div>
+            <div id="tool-form"></div>
+            <div id="error-banner" class="error hidden" role="alert"></div>
+            <div id="results" aria-live="polite"><div class="empty"></div></div>
+          </aside>
+        </main>
       </div>
-      <button type="button" id="btn-theme" class="btn">Thème sombre</button>
-      <div id="health" class="health" title="État du serveur">Connexion…</div>
-    </header>
+    </div>
 
-    <main>
-      <nav id="sidebar" aria-label="Outils">
-        <details open>
-          <summary>Molécule</summary>
-          <button type="button" id="btn-analyse">Analyse</button>
-          <button type="button" id="btn-3d">Vue 3D</button>
-          <button type="button" id="btn-torsion">Énergie de torsion</button>
-          <button type="button" id="btn-predict">Réactions possibles</button>
-          <button type="button" id="btn-search">Bibliothèque</button>
-        </details>
-        <details open>
-          <summary>Calculs</summary>
-          <button type="button" id="btn-thermo">Thermodynamique</button>
-          <button type="button" id="btn-equilibrium">Équilibres</button>
-          <button type="button" id="btn-kinetics">Cinétique</button>
-        </details>
-        <details open>
-          <summary>Laboratoire</summary>
-          <button type="button" id="btn-bench">Paillasse</button>
-          <button type="button" id="btn-tp">TP organique</button>
-          <button type="button" id="btn-mech">Mécanismes</button>
-          <button type="button" id="btn-lab">Mélanges</button>
-          <button type="button" id="btn-titrate">Titrage</button>
-        </details>
-        <details open>
-          <summary>Cahier</summary>
-          <button type="button" id="btn-load-notebook">Cahiers enregistrés</button>
-        </details>
-        <details open>
-          <summary>En ligne (internet requis)</summary>
-          <a href="https://atomsim.fly.dev/?n=2&amp;l=1&amp;view=spectrum&amp;tour=break-the-physics" target="_blank" rel="noopener noreferrer">AtomSim : spectres atomiques &#8599;</a>
-        </details>
-      </nav>
-
-      <section id="bench" class="hidden" aria-label="Paillasse">
-        <div class="bench-col">
-          <h2>Réactifs</h2>
-          <label>Solution<select id="bench-species"></select></label>
-          <label>Concentration (mol/L)<input id="bench-molarity" value="0.1" inputmode="decimal" /></label>
-          <label>Volume (mL)<input id="bench-ml" value="25" inputmode="decimal" /></label>
-          <button type="button" id="bench-pour" class="btn primary">Verser dans le bécher</button>
-          <button type="button" id="bench-water" class="btn">Ajouter de l'eau</button>
-          <h2>Burette (50 mL)</h2>
-          <label>Titrant<select id="bench-titrant"></select></label>
-          <label>Concentration du titrant (mol/L)<input id="bench-titrant-m" value="0.1" inputmode="decimal" /></label>
-          <div class="drops">
-            <button type="button" class="btn" data-drop="0.05">1 goutte (0,05 mL)</button>
-            <button type="button" class="btn" data-drop="0.5">0,5 mL</button>
-            <button type="button" class="btn" data-drop="1">1 mL</button>
-            <button type="button" class="btn" data-drop="5">5 mL</button>
-          </div>
-          <button type="button" id="bench-refill" class="btn">Remplir la burette</button>
-          <label>Indicateur<select id="bench-indicator"></select></label>
+    <dialog id="modal-prefs" aria-label="Customize workspace">
+      <div class="modal-header">
+        <h2 data-i18n="prefs-title">Customize workspace</h2>
+        <div class="modal-controls">
+          <button type="button" id="pref-reset" class="btn ghost" data-i18n="pref-reset">Reset</button>
+          <button type="button" id="btn-close-prefs" class="btn primary" data-i18n="btn-close-prefs">Done</button>
         </div>
-        <div class="bench-col bench-center">
-          <div class="meter"><span>pH</span><output id="bench-ph">--</output></div>
-          <div id="bench-volume"></div>
-          <div>Température estimée : <output id="bench-temp">25.0 °C</output></div>
-          <div id="bench-heat-note" class="bench-note hidden">Pas d'estimation : la chaleur d'un acide faible avec une base n'est pas modélisée.</div>
-          <div id="bench-glass"></div>
-          <div id="bench-indicator-text"></div>
-          <div id="bench-error" class="error hidden" role="alert"></div>
-          <div class="drops">
-            <button type="button" id="bench-undo" class="btn">Annuler</button>
-            <button type="button" id="bench-reset" class="btn">Vider le bécher</button>
-            <button type="button" id="bench-export" class="btn">Exporter le journal (CSV)</button>
-          </div>
-          <p class="bench-note">Modèle : solutions aqueuses idéales et diluées, volumes additifs, pH et solubilité à 25 °C. Température : bécher isolé, ajouts à 25 °C, acide fort avec base forte seulement. Non modélisés : autres chaleurs de réaction, gaz, vitesse, redox, ions complexes. Couleurs indicatives. Ne pas utiliser pour préparer une vraie manipulation.</p>
-        </div>
-        <div class="bench-col">
-          <h2>Précipités</h2><div id="bench-solids"></div>
-          <div id="bench-curve"></div>
-          <h2>En solution</h2><div id="bench-ions"></div>
-          <h2>Journal</h2><ol id="bench-log" reversed></ol>
-        </div>
-      </section>
-
-      <section id="tp" class="hidden" lang="fr" aria-label="TP de chimie organique">
-        <nav id="tp-tabs" aria-label="Postes de TP"></nav>
-        <div class="bench-col" id="tp-controls"></div>
-        <div class="bench-col bench-center">
-          <div id="tp-stage" class="rule-tag"></div>
-          <h2 id="tp-title"></h2>
-          <div id="tp-message" class="hidden" role="alert"></div>
-          <div id="tp-view"></div>
-        </div>
-        <div class="bench-col">
-          <h2>Principe</h2><p id="tp-why"></p>
-          <h2>Observation</h2><p id="tp-status" aria-live="polite"></p>
-          <p class="bench-note">Simulation pédagogique de l'ordre des gestes et de la sécurité. Aucune cinétique, aucun rendement ni équilibre liquide-vapeur simulé. Ne remplace pas l'encadrement en laboratoire.</p>
-        </div>
-      </section>
-
-      <section id="mech" class="hidden" lang="fr" aria-label="Mécanismes réactionnels">
-        <div class="mech-side">
-          <input id="mech-search" aria-label="Rechercher une réaction" placeholder="Rechercher" />
-          <select id="mech-family" aria-label="Famille"></select>
-          <div id="mech-list"></div>
-        </div>
-        <div class="mech-main">
-          <div id="mech-equation"></div>
-          <div id="mech-count"></div><h2 id="mech-step-title"></h2>
-          <svg id="mech-svg" viewBox="0 0 600 380" role="img" aria-label="Mécanisme"></svg>
-          <div id="mech-info" aria-live="polite"></div>
-          <div class="mech-controls">
-            <button type="button" id="mech-prev">Précédent</button>
-            <button type="button" id="mech-play" class="primary">Lecture</button>
-            <button type="button" id="mech-next">Suivant</button>
-          </div>
-          <input type="range" id="mech-slider" min="0" max="2" step="0.01" value="0" aria-label="Chronologie" />
-        </div>
-        <div class="mech-side" id="mech-explain"></div>
-      </section>
-
-      <div class="workspace">
-        <section id="editor-pane"><div id="ketcher-root"></div></section>
-        <section class="history hidden" aria-label="Résultats récents">
-          <h2>Résultats récents</h2>
-          <div id="history-list"></div>
-        </section>
       </div>
+      <div class="prefs-body">
+        <div class="pref-row">
+          <span class="pref-label" data-i18n="pref-scale-lbl">Text scale</span>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" data-pref-group="scale" data-pref-val="90">90%</button>
+            <button type="button" class="seg-btn" data-pref-group="scale" data-pref-val="100">100%</button>
+            <button type="button" class="seg-btn" data-pref-group="scale" data-pref-val="110">110%</button>
+          </div>
+        </div>
 
-      <aside id="inspector" aria-label="Résultats">
-        <h2 id="tool-title">Résultats</h2>
-        <div id="tool-form"></div>
-        <div id="error-banner" class="error hidden" role="alert"></div>
-        <div id="results" aria-live="polite"><p class="empty">Dessinez une molécule, puis choisissez un outil.</p></div>
-      </aside>
-    </main>
+        <div class="pref-row">
+          <span class="pref-label" data-i18n="pref-accent-lbl">Accent color</span>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" data-pref-group="accent" data-pref-val="orange" data-i18n="ac-orange"><i class="swatch" style="background:#F25623"></i>Orange</button>
+            <button type="button" class="seg-btn" data-pref-group="accent" data-pref-val="cobalt" data-i18n="ac-cobalt"><i class="swatch" style="background:#2563EB"></i>Cobalt</button>
+            <button type="button" class="seg-btn" data-pref-group="accent" data-pref-val="emerald" data-i18n="ac-emerald"><i class="swatch" style="background:#15803D"></i>Emerald</button>
+            <button type="button" class="seg-btn" data-pref-group="accent" data-pref-val="mono" data-i18n="ac-mono"><i class="swatch" style="background:#4D4D4D"></i>Neutral</button>
+          </div>
+        </div>
+
+        <div class="pref-row">
+          <span class="pref-label" data-i18n="pref-grid-lbl">Canvas surface</span>
+          <div class="seg-group">
+            <button type="button" class="seg-btn" data-pref-group="grid" data-pref-val="dots" data-i18n="grid-dots">Dots</button>
+            <button type="button" class="seg-btn" data-pref-group="grid" data-pref-val="lines" data-i18n="grid-lines">Grid</button>
+            <button type="button" class="seg-btn" data-pref-group="grid" data-pref-val="plain" data-i18n="grid-plain">Plain</button>
+          </div>
+        </div>
+      </div>
+    </dialog>
 
     <dialog id="modal-3d">
       <div class="modal-header">
-        <h2>Vue 3D</h2>
+        <h2 data-i18n="modal-3d-title">3D View</h2>
         <div class="modal-controls">
           <span id="energy-label"></span>
-          <button type="button" id="btn-spin" class="btn">Rotation</button>
-          <button type="button" id="btn-animate" class="btn">Animer la torsion</button>
-          <button type="button" id="btn-close-3d" class="btn">Fermer</button>
+          <button type="button" id="btn-spin" class="btn" data-i18n="btn-spin">Spin</button>
+          <button type="button" id="btn-esp" class="btn" data-i18n="btn-esp">ESP Surface</button>
+          <button type="button" id="btn-animate" class="btn" data-i18n="btn-animate">Animate torsion</button>
+          <button type="button" id="btn-close-3d" class="btn primary" data-i18n="btn-close-3d">Close</button>
         </div>
       </div>
       <div id="viewer-3d"></div>
     </dialog>
 
-    <dialog id="modal-chart" aria-label="Graphe agrandi">
-      <form method="dialog" class="modal-header"><span></span><button class="btn">Fermer</button></form>
+    <dialog id="modal-chart" aria-label="Expanded chart">
+      <form method="dialog" class="modal-header">
+        <span data-i18n="modal-chart-title">Chart</span>
+        <button class="btn primary" data-i18n="modal-chart-close">Close</button>
+      </form>
       <div id="chart-large"></div>
     </dialog>
 
-    <dialog id="palette" aria-label="Recherche rapide">
-      <input id="palette-input" aria-label="Search tools and molecules" placeholder="Outil ou molécule" autocomplete="off" />
+    <dialog id="palette" aria-label="Quick search">
+      <div class="palette-bar">
+        <input id="palette-input" aria-label="Search tool or molecule" data-i18n-placeholder="palette-placeholder" placeholder="Search tool or molecule…" autocomplete="off" />
+      </div>
       <ul id="palette-list"></ul>
     </dialog>
 

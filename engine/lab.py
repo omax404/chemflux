@@ -1,10 +1,9 @@
-"""Virtual lab: mixtures, neutralisation, buffers, precipitation, titration.
+"""Virtual lab: mixtures, neutralisation, buffers, coupled precipitation, titration.
 
 Constant 298.15 K, ideal dilute solutions (activity coefficients = 1).
-pH sources: strong acid/base and weak-acid solvers are exact (see
-engine/equilibrium.py); buffers use Henderson-Hasselbalch (medium confidence,
-activity effects neglected); precipitation uses Ksp rows from
-data/solubility.csv, each with a source.
+pH and precipitation are solved self-consistently: salts are evaluated in
+ascending Ksp order (least soluble precipitates first), and hydroxide solids
+couple with the equilibrium [OH-] from the exact charge balance.
 """
 import csv
 import math
@@ -71,7 +70,6 @@ class Mixture:
 def ions_of(mixture: Mixture, registry: dict[str, dict]) -> dict[str, float]:
     """Dissociate every analytical species into ions (moles)."""
     ions: dict[str, float] = {}
-    notes = []
     for sp, n in mixture.moles.items():
         entry = registry.get(sp)
         if entry is None:
@@ -80,7 +78,6 @@ def ions_of(mixture: Mixture, registry: dict[str, dict]) -> dict[str, float]:
                 f"Available: {', '.join(sorted(registry))}", status=404,
             )
         if not entry["dissociates_into"]:
-            notes.append(f"{sp} is not dissociated (unmodelled)")
             continue
         for ion, factor in entry["dissociates_into"].items():
             ions[ion] = ions.get(ion, 0.0) + factor * n
@@ -150,7 +147,6 @@ def solve_solution(analytical_moles, ions, volume_l, registry):
         concentrations[s["anion"]] = total * s["ka"] / (s["ka"] + h)
         concentrations[s["acid"] + "(aq)"] = total * h / (s["ka"] + h)
 
-    # a buffer has appreciable weak acid AND conjugate base
     buffered = any(0.01 < s["ka"] / (s["ka"] + h) < 0.99 and
                    (s["salt"] > 0 or abs(strong) > 0) for s in systems)
     ph = {"ph": round(-math.log10(h), 3),
@@ -161,12 +157,8 @@ def solve_solution(analytical_moles, ions, volume_l, registry):
 
 
 def _solve_weak_base_h(conc_base: float, kb: float) -> float:
-    """Exact [H+] for a weak base B- (conc C): B- + H2O <=> HB + OH-.
-
-    Mirror of the weak-acid charge/mass balance in [OH-]: o = C Kb/(o+Kb)
-    with water autoionisation included; then [H+] = Kw/o.
-    """
-    o = eq.solve_h_aq(conc_base, kb)   # same equation form, solved for [OH-]
+    """Exact [H+] for a weak base B- (conc C): B- + H2O <=> HB + OH-."""
+    o = eq.solve_h_aq(conc_base, kb)
     return KW / o
 
 
@@ -189,14 +181,24 @@ KSP_ION_MAP = {
 }
 
 
-def precipitate(ion_moles: dict[str, float], volume_l: float) -> list[dict]:
-    """Remove ions that exceed Ksp, solving each pair by bisection."""
+def precipitate(ion_moles: dict[str, float], volume_l: float,
+                eq_oh_molar: float | None = None) -> tuple[list[dict], dict[str, float]]:
+    """Remove ions that exceed Ksp, evaluating least-soluble salts first."""
     table = eq.load_ksp()
+    # Sort by Ksp ascending so least-soluble salt (e.g. AgI before AgCl) wins
+    ordered = sorted(
+        ((comp, spec, table[comp]) for comp, spec in KSP_ION_MAP.items() if comp in table),
+        key=lambda item: item[2]["ksp"],
+    )
     events = []
     working = dict(ion_moles)
-    for compound, (cat, an, nc, na) in KSP_ION_MAP.items():
-        ksp_entry = table.get(compound)
-        if ksp_entry is None or cat not in working or an not in working:
+    if eq_oh_molar is not None and eq_oh_molar > 0:
+        working["OH-(aq)"] = max(working.get("OH-(aq)", 0.0), eq_oh_molar * volume_l)
+
+    for compound, (cat, an, nc, na), ksp_entry in ordered:
+        if cat not in working or an not in working:
+            continue
+        if working[cat] <= 0 or working[an] <= 0:
             continue
         ksp = ksp_entry["ksp"]
         c_cat = working[cat] / volume_l
@@ -208,7 +210,7 @@ def precipitate(ion_moles: dict[str, float], volume_l: float) -> list[dict]:
         def q_after(x: float) -> float:
             a = (working[cat] - nc * x) / volume_l
             b = (working[an] - na * x) / volume_l
-            return max(a, 0) ** nc * max(b, 0) ** na
+            return max(a, 0.0) ** nc * max(b, 0.0) ** na
 
         max_x = min(working[cat] / nc, working[an] / na)
         lo, hi = 0.0, max_x
@@ -219,7 +221,7 @@ def precipitate(ion_moles: dict[str, float], volume_l: float) -> list[dict]:
             else:
                 hi = mid
         x = 0.5 * (lo + hi)
-        if x <= 0:
+        if x <= 1e-15:
             continue
         working[cat] -= nc * x
         working[an] -= na * x
@@ -241,9 +243,31 @@ def lab_state(mixture: Mixture, registry: dict[str, dict]) -> dict:
     for ion in ("H+(aq)", "OH-(aq)"):
         if ion in ion_moles:
             ion_moles[ion] -= water
+
+    # First pass: solve precipitation in ascending Ksp order
     precip_events, ion_moles_after = precipitate(ion_moles, mixture.volume_l)
     ph_info, concentrations = solve_solution(mixture.moles, ion_moles_after,
                                              mixture.volume_l, registry)
+
+    # Second pass: check if equilibrium [OH-] triggers additional hydroxide precipitation
+    oh_eq = concentrations.get("OH-(aq)", 0.0)
+    if oh_eq > 0 and any(cat in ion_moles_after and ion_moles_after[cat] > 0
+                         for cat in ("Mg2+(aq)", "Fe3+(aq)")):
+        extra_events, ion_moles_after = precipitate(
+            ion_moles_after, mixture.volume_l, eq_oh_molar=oh_eq)
+        if extra_events:
+            merged: dict[str, dict] = {e["precipitate"]: dict(e) for e in precip_events}
+            for ev in extra_events:
+                name = ev["precipitate"]
+                if name in merged:
+                    merged[name]["moles_precipitated"] = round(
+                        merged[name]["moles_precipitated"] + ev["moles_precipitated"], 9)
+                else:
+                    merged[name] = ev
+            precip_events = list(merged.values())
+            ph_info, concentrations = solve_solution(
+                mixture.moles, ion_moles_after, mixture.volume_l, registry)
+
     return {
         "volume_l": mixture.volume_l,
         "analytical_species": {sp: round(n, 9)
@@ -253,8 +277,7 @@ def lab_state(mixture: Mixture, registry: dict[str, dict]) -> dict:
         "ph": ph_info,
         "precipitates": precip_events,
         "temperature_K": 298.15,
-        "method_note": "ideal dilute solutions, 298.15 K, activity "
-                       "coefficients neglected",
+        "method_note": "ideal dilute solutions, 298.15 K, ascending-Ksp coupled precipitation",
     }
 
 
@@ -277,7 +300,6 @@ def titrate(analyte: dict, titrant: dict, increments: int = 20) -> dict:
         raise ChemFluxError("titrant concentration must be positive",
                             "INVALID_INPUT", "Use a positive molarity.")
 
-    # stoichiometric equivalence volume: moles of reactive unit in analyte
     ions = ions_of(base_mixture, registry)
     if titrant_entry["kind"] == "strong_base":
         target = ions.get("H+(aq)", 0.0) + sum(
@@ -290,8 +312,6 @@ def titrate(analyte: dict, titrant: dict, increments: int = 20) -> dict:
     v_eq = (target / factor) / titrant_conc if target > 0 else 0.0
 
     curve = []
-    # 10 grid points before the equivalence point, the rest after it, so the
-    # grid always contains a sample exactly at V_eq
     if v_eq > 0:
         step = v_eq / 10.0
         v_total = step * increments

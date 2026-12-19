@@ -15,15 +15,16 @@ def test_health(client):
     assert r.status_code == 200
     body = r.get_json()
     assert body["status"] == "ok"
-    assert body["plugin_kinds"] == ["3d", "analyse", "equilibrium", "kinetics",
-                                    "lab", "notebook", "predict", "props",
-                                    "search", "thermo"]
+    assert body["plugin_kinds"] == ["3d", "analyse", "equilibrium", "huckel",
+                                    "kinetics", "lab", "mechgen", "notebook",
+                                    "predict", "props", "retro", "search",
+                                    "spectro", "stereo", "stoich", "thermo"]
 
 
 def test_plugins_metadata(client):
     r = client.get("/api/plugins")
     plugins = r.get_json()["plugins"]
-    assert len(plugins) == 10
+    assert len(plugins) == 16
     for p in plugins:
         for key in ("name", "kind", "description", "inputs", "outputs",
                     "confidence_rules", "cost"):

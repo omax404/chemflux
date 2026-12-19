@@ -16,12 +16,13 @@ def structure(mol_or_smiles) -> dict:
     drawer = rdMolDraw2D.MolDraw2DSVG(-1, -1)   # canvas sized to the molecule
     options = drawer.drawOptions()
     options.clearBackground = False
-    options.fixedBondLength = 38
+    options.fixedBondLength = 40
     options.bondLineWidth = 1.6
-    options.padding = 0.04
-    if mol.GetNumHeavyAtoms() <= 4:   # a bare line is unreadable: write CH3, CH2
-        options.fixedBondLength = 62
-        options.fixedFontSize = 15
+    options.padding = 0.08
+    if mol.GetNumHeavyAtoms() <= 4:   # a bare line is unreadable: write CH3, CH2 with generous bond length
+        options.fixedBondLength = 96
+        options.fixedFontSize = 14
+        options.padding = 0.14
         for atom in mol.GetAtoms():
             if atom.GetSymbol() == "C" and not atom.GetFormalCharge():
                 h = atom.GetTotalNumHs()

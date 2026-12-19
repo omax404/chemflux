@@ -1,30 +1,40 @@
-"""chemflux-pro app factory (Phase 1+).
+"""chemflux-pro app factory (v0.8.0).
 
-- Refactored endpoints (/api/props, /api/3d, /api/predict, /api/search) now run
-  through the plugin registry; success contracts are preserved.
+- All endpoints run through the plugin registry; success contracts are preserved.
 - Every failure returns {error, code, hint}.
 - Serves the prebuilt Vite frontend from frontend/dist (offline after install).
+- All filesystem paths resolve relative to this module so CWD never breaks routes.
 """
 import mimetypes
+from pathlib import Path
 
 from flask import Flask, jsonify, request, send_from_directory
 
 from core.errors import ChemFluxError
 from core.plugin import PluginRegistry
 from engine.reactions import ReactionEngine
+from engine.thermo import ThermoData
 from plugins.analyse import AnalysePlugin
 from plugins.equilibrium import EquilibriumPlugin
 from plugins.kinetics import KineticsPlugin
-from plugins.notebook import NotebookPlugin
+from plugins.huckel import HuckelPlugin
 from plugins.lab import LabPlugin
+from plugins.mech_gen import MechGenPlugin
+from plugins.notebook import NotebookPlugin
 from plugins.predict import PredictPlugin
 from plugins.props import PropsPlugin
+from plugins.retrosynthesis import RetrosynthesisPlugin
 from plugins.search import SearchPlugin
+from plugins.spectro import SpectroPlugin
+from plugins.stereo import StereoPlugin
+from plugins.stoich import StoichPlugin
 from plugins.structure3d import Structure3DPlugin
 from plugins.thermo import ThermoPlugin
-from engine.thermo import ThermoData
 
-APP_VERSION = "0.1.0"
+APP_VERSION = "4.0.0"
+ROOT = Path(__file__).resolve().parent
+DIST_DIR = ROOT / "frontend" / "dist"
+LEARN_DIR = ROOT / "data" / "learn"
 
 mimetypes.add_type("application/wasm", ".wasm")
 
@@ -41,6 +51,12 @@ def build_registry() -> PluginRegistry:
     registry.register(EquilibriumPlugin())
     registry.register(LabPlugin())
     registry.register(KineticsPlugin())
+    registry.register(SpectroPlugin())
+    registry.register(HuckelPlugin())
+    registry.register(RetrosynthesisPlugin())
+    registry.register(MechGenPlugin())
+    registry.register(StereoPlugin())
+    registry.register(StoichPlugin())
     registry.register(NotebookPlugin())
     return registry
 
@@ -107,8 +123,9 @@ def create_app(registry: PluginRegistry | None = None) -> Flask:
 
     @app.post("/api/props")
     def api_props():
-        mol_input = MolInput_from(json_body())
-        return jsonify(registry.run("props", mol_input, json_body().get("params", {})))
+        body = json_body()
+        mol_input = MolInput_from(body)
+        return jsonify(registry.run("props", mol_input, body.get("params", {})))
 
     @app.post("/api/3d")
     def api_3d():
@@ -178,6 +195,41 @@ def create_app(registry: PluginRegistry | None = None) -> Flask:
         body = json_body()
         return jsonify(registry.run("kinetics", None, body.get("params", {})))
 
+    @app.post("/api/stoich")
+    def api_stoich():
+        body = json_body()
+        return jsonify(registry.run("stoich", None, body.get("params", {})))
+
+    @app.post("/api/spectro")
+    def api_spectro():
+        body = json_body()
+        mol_input = MolInput_from(body)
+        return jsonify(registry.run("spectro", mol_input, body.get("params", {})))
+
+    @app.post("/api/huckel")
+    def api_huckel():
+        body = json_body()
+        mol_input = MolInput_from(body)
+        return jsonify(registry.run("huckel", mol_input, body.get("params", {})))
+
+    @app.post("/api/retro")
+    def api_retro():
+        body = json_body()
+        mol_input = MolInput_from(body)
+        return jsonify(registry.run("retro", mol_input, body.get("params", {})))
+
+    @app.post("/api/mechgen")
+    def api_mechgen():
+        body = json_body()
+        mol_input = MolInput_from(body)
+        return jsonify(registry.run("mechgen", mol_input, body.get("params", {})))
+
+    @app.post("/api/stereo")
+    def api_stereo():
+        body = json_body()
+        mol_input = MolInput_from(body)
+        return jsonify(registry.run("stereo", mol_input, body.get("params", {})))
+
     @app.post("/api/notebook")
     def api_notebook():
         body = json_body()
@@ -185,15 +237,14 @@ def create_app(registry: PluginRegistry | None = None) -> Flask:
 
     @app.get("/api/learn/<topic>")
     def api_learn(topic: str):
-        from pathlib import Path
-        path = Path("data/learn") / f"{topic}.json"
-        if not path.exists() or ".." in topic or "/" in topic:
+        path = LEARN_DIR / f"{topic}.json"
+        if not path.exists() or ".." in topic or "/" in topic or "\\" in topic:
             return jsonify({"error": f"no learning content for {topic!r}",
                             "code": "NOT_FOUND",
                             "hint": "Topics: " + ", ".join(
-                                p.stem for p in Path("data/learn").glob("*.json"))
+                                sorted(p.stem for p in LEARN_DIR.glob("*.json")))
                             }), 404
-        return send_from_directory("data/learn", f"{topic}.json")
+        return send_from_directory(LEARN_DIR, f"{topic}.json")
 
     @app.post("/api/search")
     def api_search():
@@ -208,9 +259,13 @@ def create_app(registry: PluginRegistry | None = None) -> Flask:
         return jsonify(registry.run("analyse", mol_input, body.get("params", {})))
 
     # ------------------------------------------------------------ frontend ----
-    API_PATHS = {"api/health", "api/plugins", "api/props", "api/3d",
-                 "api/predict", "api/search", "api/analyse", "api/thermo",
-                 "api/equilibrium", "api/predict/report", "api/lab", "api/kinetics", "api/notebook"}
+    API_PATHS = {
+        "api/health", "api/plugins", "api/props", "api/3d", "api/3d/scan",
+        "api/predict", "api/predict/report", "api/search", "api/analyse",
+        "api/thermo", "api/equilibrium", "api/lab", "api/lab/species",
+        "api/kinetics", "api/spectro", "api/huckel", "api/retro",
+        "api/mechgen", "api/stereo", "api/stoich", "api/notebook",
+    }
 
     def api_path_fallback(path: str, allowed_status: int):
         if path in API_PATHS:
@@ -223,15 +278,13 @@ def create_app(registry: PluginRegistry | None = None) -> Flask:
 
     @app.get("/")
     def index():
-        return send_from_directory("frontend/dist", "index.html")
+        return send_from_directory(DIST_DIR, "index.html")
 
     @app.get("/<path:path>")
     def assets(path: str):
-        if path.startswith("api/") and path != "api/predict/report":
+        if path.startswith("api/"):
             return api_path_fallback(path, 405)
-        if path == "api/predict/report":
-            return api_predict_report()
-        resp = send_from_directory("frontend/dist", path)
+        resp = send_from_directory(DIST_DIR, path)
         if path.endswith((".js", ".css")) and "-" in path:
             resp.headers["Cache-Control"] = "public, max-age=31536000, immutable"
         return resp
@@ -248,5 +301,9 @@ def MolInput_from(body: dict):
     return MolInput.from_request(body)
 
 
-if __name__ == "__main__":
+def main():
     create_app().run(host="127.0.0.1", port=5001)
+
+
+if __name__ == "__main__":
+    main()

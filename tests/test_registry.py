@@ -7,8 +7,9 @@ from core.plugin import PluginRegistry
 
 def test_all_kinds_registered(app):
     assert app.extensions["registry"].kinds() == \
-        ["3d", "analyse", "equilibrium", "kinetics", "lab", "notebook",
-         "predict", "props", "search", "thermo"]
+        ["3d", "analyse", "equilibrium", "huckel", "kinetics", "lab", "mechgen",
+         "notebook", "predict", "props", "retro", "search", "spectro", "stereo",
+         "stoich", "thermo"]
 
 
 def test_metadata_declares_contract(app):

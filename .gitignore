@@ -16,3 +16,9 @@ frontend_backup_ui*/
 engine_backup_prefix/
 build/
 *.egg-info/
+
+# local video renders and runtime cache
+*.mp4
+Microsoft/
+frontend/Microsoft/
+

@@ -1,21 +1,20 @@
-"""Kinetics plugin: Arrhenius, integrated laws, fitting from user data."""
+"""Kinetics plugin: Arrhenius, integrated laws, order/k and Arrhenius fitting."""
 from core.errors import ChemFluxError
-from core.result import Result
 
 from engine import kinetics as kin
 
 
 class KineticsPlugin:
-    name = "kinetics-math-v1"
+    name = "kinetics-math-v2"
     kind = "kinetics"
     description = ("Rate-law math from user-supplied numbers: Arrhenius k, "
-                   "integrated rate laws, half-lives, order/k fitting and Ea "
-                   "from two (k, T) pairs. No built-in rate data.")
-    inputs = {"params": {"mode": "arrhenius | rate_law | fit | activation_energy",
+                   "integrated rate laws, half-lives, order/k fitting, two-point Ea, "
+                   "and multi-point Arrhenius regression. No built-in rate data.")
+    inputs = {"params": {"mode": "arrhenius | rate_law | fit | activation_energy | fit_arrhenius",
                          "...": "mode fields"}}
     outputs = {"mode-specific result": "each with method, source, confidence"}
     confidence_rules = {
-        "high": "closed-form math on the supplied inputs",
+        "high": "closed-form math or linear regression on the supplied inputs",
         "medium": "not used",
         "low": "not used",
     }
@@ -28,11 +27,12 @@ class KineticsPlugin:
             "rate_law": self._rate_law,
             "fit": self._fit,
             "activation_energy": self._ea,
+            "fit_arrhenius": self._fit_arrhenius,
         }
         if mode not in handlers:
             raise ChemFluxError(
                 f"unknown mode {mode!r}", "INVALID_INPUT",
-                "Use mode=arrhenius, rate_law, fit or activation_energy.",
+                "Use mode=arrhenius, rate_law, fit, activation_energy or fit_arrhenius.",
             )
         return handlers[mode](params)
 
@@ -64,4 +64,11 @@ class KineticsPlugin:
                                        float(params["k2"]),
                                        float(params["T2"]))
         result["mode"] = "activation_energy"
+        return result
+
+    def _fit_arrhenius(self, params: dict) -> dict:
+        result = kin.fit_arrhenius(
+            [float(t) for t in params["temperatures_K"]],
+            [float(k) for k in params["rate_constants"]])
+        result["mode"] = "fit_arrhenius"
         return result

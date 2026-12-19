@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "chemflux-universal"
-version = "0.7.0"
-description = "Extensible chemistry platform: draw, analyse, 3D, predict reactions, virtual lab"
+version = "4.0.0"
+description = "Extensible chemistry platform: draw, analyse, 3D, predict reactions, stoichiometry, virtual lab"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
@@ -17,9 +17,13 @@ dependencies = [
 [project.optional-dependencies]
 dev = ["pytest>=9"]
 
+[project.scripts]
+chemflux = "app:main"
+
 [tool.setuptools]
+py-modules = ["app"]
 packages = ["core", "plugins", "engine"]
 include-package-data = true
 
 [tool.setuptools.package-data]
-"*" = []
+"*" = ["data/*.csv", "data/*.json", "data/learn/*.json"]
