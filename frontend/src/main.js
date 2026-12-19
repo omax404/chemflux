@@ -44,6 +44,26 @@ import("./ketcher-island.jsx")
 
 const $ = (id) => document.getElementById(id);
 
+const sidebar = $("sidebar");
+const toolsButton = $("btn-tools");
+const mobileNav = window.matchMedia("(max-width: 1000px)");
+function setMobileNav(open) {
+  sidebar.classList.toggle("mobile-open", open);
+  toolsButton.setAttribute("aria-expanded", String(open));
+}
+function syncMobileNav(query) {
+  sidebar.querySelectorAll("details").forEach((section) => { section.open = !query.matches; });
+  setMobileNav(false);
+}
+syncMobileNav(mobileNav);
+mobileNav.addEventListener("change", syncMobileNav);
+toolsButton.addEventListener("click", () => {
+  setMobileNav(!sidebar.classList.contains("mobile-open"));
+});
+sidebar.addEventListener("click", (event) => {
+  if (mobileNav.matches && event.target.closest("button")) setMobileNav(false);
+});
+
 /* ------------------------------------------------------------------ health */
 api("/api/health").catch(() => { /* backend offline */ });
 

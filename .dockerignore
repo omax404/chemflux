@@ -1,0 +1,13 @@
+.git
+.venv
+venv
+node_modules
+**/node_modules
+frontend/dist
+__pycache__
+**/__pycache__
+.pytest_cache
+tests
+*.pyc
+data/notebooks/*.json
+!data/notebooks/.gitkeep
